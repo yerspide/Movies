@@ -6,18 +6,17 @@ import type { AnimationBindings } from '~/types/animations.d'
 export default defineNuxtPlugin(nuxtApp => {
   nuxtApp.vueApp.directive('animate', {
     created(el, binding: DirectiveBinding<AnimationBindings>) {
-      el.style.opacity = '0'
-
       const { value } = binding
 
       const {
         duration = DEFAULT_ANIMATION_DURATION,
         animationName = 'fade-in-up',
         repeatOnScroll = false,
-        repeatOnUpdate = false,
         rootMargin = '0px 0px 0px 0px',
-        delay = 300
+        delay = 300,
       } = value || {}
+
+      el.style.opacity = '0'
 
       function animate() {
         el.style.animationDuration = `${duration}ms`
@@ -53,21 +52,6 @@ export default defineNuxtPlugin(nuxtApp => {
         { rootMargin }
       )
 
-      const mutationObserver = new MutationObserver(() => {
-        if (repeatOnUpdate) {
-          el.style.opacity = '0'
-          el.classList.remove(animationName)
-
-          requestAnimationFrame(animate)
-          el.addEventListener('animationend', el._onAnimationEnd)
-        }
-      })
-
-      mutationObserver.observe(el, {
-        childList: true
-      })
-
-      el._mutation_observer = mutationObserver
       el._intersection_observer = intersectionObserver
     },
     mounted(el) {
@@ -75,9 +59,6 @@ export default defineNuxtPlugin(nuxtApp => {
     },
     // Отключаем все наблюдатели за элементом
     unmounted(el) {
-      el._mutation_observer?.disconnect()
-      el._mutation_observer = null
-
       el._intersection_observer?.disconnect()
       el._intersection_observer = null
 

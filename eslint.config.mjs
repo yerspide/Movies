@@ -3,6 +3,23 @@ import { withNuxt } from './.nuxt/eslint.config.mjs'
 export default withNuxt({
   files: ['**/*.{ts,tsx,vue}'],
   rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        paths: [
+          {
+            name: '#imports',
+            message: 'Use import directly instead.'
+          }
+        ],
+        patterns: [
+          {
+            group: ['#imports/**'],
+            message: 'Use import directly instead.'
+          }
+        ]
+      }
+    ],
     '@typescript-eslint/no-import-type-side-effects': 'error',
     '@typescript-eslint/no-useless-constructor': 'warn',
     '@typescript-eslint/no-unused-vars': 'warn',

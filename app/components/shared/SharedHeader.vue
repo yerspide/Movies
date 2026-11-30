@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useWindowScroll, useWindowSize, watchDebounced } from '#imports'
+import { useWindowScroll, useWindowSize, watchDebounced } from '@vueuse/core'
 import { SIGN_IN_PATH } from '~/constants/routes'
 import { PAGES_LIST } from '~/constants/pages'
 import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'

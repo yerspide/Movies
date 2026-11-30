@@ -1,4 +1,4 @@
-import { DEFAULT_TITLE } from './app/constants/app'
+import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from './app/constants/app'
 import tailwindcss from '@tailwindcss/vite'
 import svgLoader from 'vite-svg-loader'
 import { MAX_LG, MAX_MD, MAX_SM, MAX_XL } from './app/constants/screens'
@@ -17,6 +17,10 @@ export default defineNuxtConfig({
           name: 'viewport',
           content:
             'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content'
+        },
+        {
+          name: 'description',
+          content: DEFAULT_DESCRIPTION
         }
       ],
       link: [
@@ -84,8 +88,9 @@ export default defineNuxtConfig({
   },
   css: [
     '~/assets/css/core.css',
-    '~/assets/css/animations.css'
+    '~/assets/css/animations.css',
+    '~/assets/css/transition.css'
   ],
   modules: ['@pinia/nuxt', '@nuxt/eslint', '@nuxt/icon/module', '@nuxt/image', '@vueuse/nuxt/module'],
-  devtools: { enabled: true }
+  devtools: { enabled: false }
 })

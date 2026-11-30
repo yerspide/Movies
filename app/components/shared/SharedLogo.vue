@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LOGO_TITLE } from '~/constants/app'
+import { SHORT_TITLE } from '~/constants/app';
 </script>
 
 <template>
@@ -13,7 +13,7 @@ import { LOGO_TITLE } from '~/constants/app'
     />
 
     <p class="text-2xl font-semibold max-xl:text-xl max-md:text-base max-sm:text-sm">
-      {{ LOGO_TITLE }}
+      {{ SHORT_TITLE }}
     </p>
   </div>
 </template>

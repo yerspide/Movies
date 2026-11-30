@@ -1,0 +1,29 @@
+.fade-enter-active,
+.fade-leave-active {
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.smooth-height-enter-active,
+.smooth-height-leave-active {
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.smooth-height-enter-from,
+.smooth-height-leave-to {
+  opacity: 0;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.page-enter,
+.page-leave-to {
+  opacity: 0;
+}

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DEMO_MOVIE_INFO } from '~/constants/demo-movie'
-import { useMounted, useScreenBreakpoints } from '#imports'
+import { useMounted } from '@vueuse/core'
+import { useScreenBreakpoints } from '~/composables/shared/screen-breakpoints'
 import { getFirstLetterUppercase } from '~/utils/text'
 import { getDurationTextFromNumber, getDurationDatetimeISO } from '~/utils/time'
 
@@ -47,9 +48,9 @@ const durationDateTimeISO = getDurationDatetimeISO(DEMO_MOVIE_INFO.duration)
               :src="poster.src"
               :width="poster.width"
               :height="poster.height"
-              sizes="600px"
+              sizes="sm:304px md:480px"
               class="
-                rounded-2xl shadow-2xl shadow-cyan-300/20 delay-75 duration-1000 w-150
+                rounded-2xl mx-auto shadow-2xl shadow-cyan-300/20 delay-75 duration-1000 w-150
                 max-xl:w-120
               "
               :alt="`Обложка фильма '${DEMO_MOVIE_INFO.name}'`"
@@ -135,7 +136,7 @@ const durationDateTimeISO = getDurationDatetimeISO(DEMO_MOVIE_INFO.duration)
               </InfoDemoDetailCard>
 
               <InfoDemoDetailCard
-                class="absolute -right-20 top-1/3 max-w-90 max-md:static"
+                class="absolute -right-20 top-1/3 max-w-90 max-md:static max-md:max-w-none"
                 container-class="rotate-7 max-md:rotate-0"
                 :class="{ swimming: canApplyAnimation }"
                 style="--swim-duration:2100ms"
@@ -187,7 +188,7 @@ const durationDateTimeISO = getDurationDatetimeISO(DEMO_MOVIE_INFO.duration)
         :src="backgroundMedia.src"
         :width="backgroundMedia.width"
         :height="backgroundMedia.height"
-        sizes="1220px"
+        sizes="sm:328px md:727px lg:976px xl:1230px"
         class="absolute bottom-0 left-0 w-full h-full object-cover blur-xl"
         :alt="`Задний фон фильма '${DEMO_MOVIE_INFO.name}'`"
       />

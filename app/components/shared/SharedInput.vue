@@ -14,27 +14,63 @@ interface Props {
   isSearch?: boolean
   name?: string
   label?: string
+  canShowPassword?: boolean
 }
 
 const props = defineProps<Props>();
+
+const emit = defineEmits<{
+  blur: [],
+  focus: []
+  input: [e: InputEvent]
+}>()
 
 const model = defineModel<T>("modelValue", {
   required: true,
 });
 
+const inputRef = ref<HTMLInputElement>()
+
 const id = props.inputId || useId();
 const isFocused = ref(false);
 const hasValue = computed(() => model.value.length)
+
+const isPasswordShown = ref(false)
+
+function toggleInputPasswordType() {
+  if(!props.canShowPassword) {
+    return
+  }
+
+  if (inputRef.value?.type === 'password') {
+    inputRef.value.type = 'text'
+  } else {
+    inputRef.value!.type = 'password'
+  }
+
+  isPasswordShown.value = inputRef.value?.type === 'text'
+}
+
+function onBlur() {
+  isFocused.value = false
+  emit('blur')
+}
+
+function onFocus() {
+  isFocused.value = true
+  emit('focus')
+}
 </script>
 
 <template>
-  <div class="flex flex-col gap-1">
+  <div class="flex flex-col gap-0.5">
     <div
       class="tc-input-container relative"
       :class="{ 'has-label': label, error }"
     >
       <input
         :id
+        ref="inputRef"
         v-model="model"
         :placeholder="label && !isFocused ? '' : placeholder"
         :type
@@ -45,14 +81,15 @@ const hasValue = computed(() => model.value.length)
         :class="inputClass"
         :aria-invalid="error || undefined"
         class="tc-input grow"
-        @focus="isFocused = true"
-        @blur="isFocused = false"
+        @input="emit('input', $event)"
+        @focus="onFocus"
+        @blur="onBlur"
       />
 
       <label
         v-if="label"
         :for="id"
-        class="tc-label duration-200"
+        class="tc-label duration-200 transition-[top]"
         :class="{ 'move-top': hasValue || isFocused }"
       >
         {{ label }}
@@ -61,11 +98,32 @@ const hasValue = computed(() => model.value.length)
       <div v-if="$slots.icon" class="pr-3">
         <slot name="icon" :is-focused="isFocused" />
       </div>
+
+      <button
+        v-if="canShowPassword && type === 'password'"
+        class="tc-input--toggle-password h-fit cursor-pointer text-xl w-7 shrink-0 mr-2 mt-1"
+        @click.stop.prevent="toggleInputPasswordType"
+      >
+        <SharedVisualTransitionFade mode="out-in">
+          <Icon
+            v-if="isPasswordShown"
+            key="open"
+            name="custom:eye-off"
+          />
+          <Icon
+            v-else
+            key="close"
+            name="custom:eye"
+          />
+        </SharedVisualTransitionFade>
+      </button>
+
+      <span v-if="required" class="absolute top-2 right-2 block size-1 bg-red-700 rounded-full" />
     </div>
 
     <span
       v-if="error && errorText"
-      class="text-red-700"
+      class="text-red-700 text-sm"
     >
       {{ errorText }}
     </span>
@@ -98,6 +156,10 @@ const hasValue = computed(() => model.value.length)
     &:focus {
       outline: none;
     }
+
+    &--toggle-password {
+      margin-right:10px;
+    }
   }
 
   &.has-label {
@@ -116,7 +178,7 @@ const hasValue = computed(() => model.value.length)
     transform: translateY(-50%);
 
     &.move-top {
-      top: 15%;
+      top: 20%;
     }
   }
 
@@ -130,6 +192,10 @@ const hasValue = computed(() => model.value.length)
       &::placeholder {
         color: var(--color-red-700);
       }
+    }
+
+    .tc-label {
+      color: var(--color-red-700);
     }
   }
 }

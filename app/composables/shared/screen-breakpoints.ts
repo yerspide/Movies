@@ -1,4 +1,4 @@
-import { useBreakpoints } from "#imports";
+import { useBreakpoints } from '@vueuse/core'
 import { MAX_LG, MAX_MD, MAX_SM, MAX_XL } from '@/constants/screens'
 
 export function useScreenBreakpoints() {

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { SIGN_IN_PATH } from '~/constants/routes'
+</script>
+
 <template>
   <div
     class="
@@ -22,13 +26,18 @@
             Описание фильмов, рейтинг, интересные факты и&nbsp;многое другое ждут Вас!
           </p>
 
-          <SharedButton
+          <NuxtLink
             v-animate="{ delay: 900, animationName: 'fade-in-left' }"
-            theme="red"
-            class="px-4 py-3 rounded-md w-fit max-md:px-3 max-md:py-2 max-md:text-sm max-sm:w-full"
+            :to="SIGN_IN_PATH"
+            class="w-fit max-sm:w-full max-md:text-sm"
           >
-            Попробовать
-          </SharedButton>
+            <SharedButton
+              theme="red"
+              class="px-4 py-3 rounded-md w-full max-md:px-3 max-md:py-2"
+            >
+              Попробовать
+            </SharedButton>
+          </NuxtLink>
         </div>
       </div>
     </div>

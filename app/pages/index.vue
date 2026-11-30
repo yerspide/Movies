@@ -1,7 +1,13 @@
 <script setup lang="ts">
+import { useCanonicalLink } from '~/composables/shared/canonical-link'
+import { useOgMeta } from '~/composables/shared/og-meta'
+
 definePageMeta({
   layout: 'main'
 })
+
+useCanonicalLink()
+useOgMeta()
 </script>
 
 <template>
