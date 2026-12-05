@@ -2,6 +2,7 @@ import { withNuxt } from './.nuxt/eslint.config.mjs'
 
 export default withNuxt({
   files: ['**/*.{ts,tsx,vue}'],
+  ignores: ['shared/types/supabase.d.ts'],
   rules: {
     'no-restricted-imports': [
       'error',

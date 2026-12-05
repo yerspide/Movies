@@ -49,6 +49,8 @@ const durationDateTimeISO = getDurationDatetimeISO(DEMO_MOVIE_INFO.duration)
               :width="poster.width"
               :height="poster.height"
               sizes="sm:304px md:480px"
+              loading="lazy"
+              preset="q80"
               class="
                 rounded-2xl mx-auto shadow-2xl shadow-cyan-300/20 delay-75 duration-1000 w-150
                 max-xl:w-120
@@ -188,6 +190,8 @@ const durationDateTimeISO = getDurationDatetimeISO(DEMO_MOVIE_INFO.duration)
         :src="backgroundMedia.src"
         :width="backgroundMedia.width"
         :height="backgroundMedia.height"
+        loading="lazy"
+        preset="q80"
         sizes="sm:328px md:727px lg:976px xl:1230px"
         class="absolute bottom-0 left-0 w-full h-full object-cover blur-xl"
         :alt="`Задний фон фильма '${DEMO_MOVIE_INFO.name}'`"

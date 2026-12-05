@@ -1,4 +1,5 @@
-export const ROOT = '/'
+export const ROOT_PATH = '/'
 export const SERIALS_PATH = '/serials'
 export const MOVIES_PATH = '/movies'
-export const SIGN_IN_PATH = '/sign-in'
+export const LOGIN_PATH = '/login'
+export const PROFILE_PATH = '/profile'

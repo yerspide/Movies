@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useCanonicalLink } from '~/composables/shared/canonical-link'
 import { useOgMeta } from '~/composables/shared/og-meta'
+import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 
 definePageMeta({
   layout: 'main'
@@ -13,7 +14,7 @@ useOgMeta()
 <template>
   <div class="flex flex-col gap-15">
     <section>
-      <InfoSectionMain class="pt-23"/>
+      <InfoSectionMain :class="HEADER_PADDING_CLASSES" />
     </section>
     <section>
       <InfoSectionSources />

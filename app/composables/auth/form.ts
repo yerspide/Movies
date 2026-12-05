@@ -1,8 +1,7 @@
 import { useVuelidate } from '@vuelidate/core'
-import { Length } from '~/types/enum'
-import type { AuthMode, AuthorizationForm } from '~/types/form.d'
-import { getRuleEmail, getRuleMaxLength, getRuleMinLength, getRuleRequired } from '~/utils/validate'
+import type { AuthMode } from '~/types/form.d'
 
+import { useAuthFormRules } from '~/composables/auth/form-rules'
 import { getFormInitialValue } from '~/utils/auth'
 
 export function useAuthForm() {
@@ -11,28 +10,9 @@ export function useAuthForm() {
   const isRegMode = computed(() => mode.value === 'reg')
 
   const form = reactive(getFormInitialValue())
+  const isSomeFieldFilled = computed(() => Object.values(form).some(Boolean))
 
-  const formRules: Record<keyof AuthorizationForm, unknown> = {
-    firstName: {
-      required: getRuleRequired({ condition: isRegMode }),
-      min: getRuleMinLength(Length.TEXT),
-      max: getRuleMaxLength(Length.MAX)
-    },
-    lastName: {
-      required: getRuleRequired({ condition: isRegMode }),
-      min: getRuleMinLength(Length.TEXT),
-      max: getRuleMaxLength(Length.MAX)
-    },
-    email: {
-      email: getRuleEmail(),
-      required: getRuleRequired(),
-      max: getRuleMaxLength(Length.MAX)
-    },
-    password: {
-      required: getRuleRequired(),
-      min: getRuleMinLength(Length.PASSWORD)
-    }
-  }
+  const { formRules } = useAuthFormRules({ condition: isRegMode })
 
   const v$ = useVuelidate(formRules, form)
 
@@ -48,6 +28,7 @@ export function useAuthForm() {
     mode,
     isAuthMode,
     isRegMode,
+    isSomeFieldFilled,
     hasError,
     clearForm
   }

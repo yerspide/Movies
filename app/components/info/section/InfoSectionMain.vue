@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { SIGN_IN_PATH } from '~/constants/routes'
+import { LOGIN_PATH } from '~/constants/routes';
+import { useAuthUser } from '~/composables/auth/user'
+
+const { isLoggedIn } = useAuthUser()
 </script>
 
 <template>
@@ -27,8 +30,9 @@ import { SIGN_IN_PATH } from '~/constants/routes'
           </p>
 
           <NuxtLink
+            v-if="!isLoggedIn"
             v-animate="{ delay: 900, animationName: 'fade-in-left' }"
-            :to="SIGN_IN_PATH"
+            :to="LOGIN_PATH"
             class="w-fit max-sm:w-full max-md:text-sm"
           >
             <SharedButton

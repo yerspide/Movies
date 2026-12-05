@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { MOVIES_SOURCES } from '~/constants/movie-sources'
+import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources';
 
-const sourceNamesList = Object.values(MOVIES_SOURCES).map(({ id, name }) => ({ id, name }))
+const sourceNamesList = Object.values(MOVIES_PATH_SOURCES).map(({ id, name }) => ({ id, name }))
 </script>
 
 <template>
@@ -39,7 +39,7 @@ const sourceNamesList = Object.values(MOVIES_SOURCES).map(({ id, name }) => ({ i
 
       <div class="grid grid-cols-3 gap-10 max-xl:gap-3 max-lg:grid-cols-1 max-lg:gap-5">
         <article
-          v-for="(source, _, idx) in MOVIES_SOURCES"
+          v-for="(source, _, idx) in MOVIES_PATH_SOURCES"
           :key="source.id"
           v-animate="{ delay: 400 * (idx + 1) }"
           class="

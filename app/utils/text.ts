@@ -5,3 +5,7 @@ export function getFirstLetterUppercase(str: string) {
 
   return str
 }
+
+export function unite(list: string[]) {
+  return list.filter(Boolean).join(' ')
+}

@@ -1,8 +1,8 @@
-export interface AuthorizationForm {
+import type { UserSignInfo } from '~~/shared/types/user'
+
+export interface AuthorizationForm extends UserSignInfo {
   firstName: string
   lastName: string
-  password: string
-  email: string
 }
 
 export type AuthMode = 'auth' | 'reg'

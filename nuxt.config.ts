@@ -1,9 +1,11 @@
-import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from './app/constants/app'
 import tailwindcss from '@tailwindcss/vite'
-import svgLoader from 'vite-svg-loader'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from './app/constants/app'
 import { MAX_LG, MAX_MD, MAX_SM, MAX_XL } from './app/constants/screens'
+import { FILE_PATH as SUPABASE_FILE_TYPES_PATH } from './script/constants/supabase'
 
 export default defineNuxtConfig({
+  compatibilityDate: '2026-10-19',
+  devtools: { enabled: false },
   app: {
     rootId: 'movies-app',
     head: {
@@ -33,29 +35,13 @@ export default defineNuxtConfig({
     }
   },
   vite: {
-    plugins: [
-      tailwindcss(),
-      svgLoader({
-        svgoConfig: {
-          plugins: [
-            {
-              name: 'preset-default',
-              params: {
-                overrides: {
-                  removeViewBox: false,
-                  cleanupIds: false
-                }
-              }
-            }
-          ]
-        }
-      })
-    ]
+    plugins: [tailwindcss()]
   },
-  runtimeConfig: {
-    public: {
-      apiToken: process.env.NUXT_API_TOKEN
-    }
+  supabase: {
+    useSsrCookies: true,
+    redirect: false,
+    timezone: 'browser',
+    types: `./${SUPABASE_FILE_TYPES_PATH}`,
   },
   image: {
     inject: true,
@@ -76,8 +62,7 @@ export default defineNuxtConfig({
   },
   icon: {
     clientBundle: {
-      scan: true,
-      sizeLimitKb: 256
+      scan: true
     },
     customCollections: [
       {
@@ -86,11 +71,28 @@ export default defineNuxtConfig({
       }
     ]
   },
+  runtimeConfig: {
+    public: {
+      supabase: {
+        url: process.env.NUXT_SUPABASE_PROJECT_URL,
+        key: process.env.NUXT_SUPABASE_PUBLISH_KEY
+      }
+    },
+    supabaseSecretKey: process.env.NUXT_SUPABASE_SECRET_KEY
+  },
   css: [
     '~/assets/css/core.css',
     '~/assets/css/animations.css',
-    '~/assets/css/transition.css'
+    '~/assets/css/transition.css',
+    '~/assets/css/notification.css',
+    '~/assets/css/classes.css'
   ],
-  modules: ['@pinia/nuxt', '@nuxt/eslint', '@nuxt/icon/module', '@nuxt/image', '@vueuse/nuxt/module'],
-  devtools: { enabled: false }
+  modules: [
+    '@pinia/nuxt',
+    '@nuxt/eslint',
+    '@nuxt/icon/module',
+    '@nuxt/image',
+    '@vueuse/nuxt/module',
+    '@nuxtjs/supabase'
+  ]
 })

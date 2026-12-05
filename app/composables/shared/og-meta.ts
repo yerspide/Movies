@@ -1,6 +1,6 @@
 import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '~/constants/app'
 
-export function useOgMeta({ title, description }: { title?: string, description?: string} = {}) {
+export function useOgMeta({ title, description }: { title?: string, description?: string } = {}) {
   useSeoMeta({
     ogTitle: title ?? DEFAULT_TITLE,
     ogDescription: description ?? DEFAULT_DESCRIPTION,

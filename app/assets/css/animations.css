@@ -97,3 +97,12 @@
     transform: translateY(0)
   }
 }
+
+@keyframes shimmer {
+  from {
+    left: -150%;
+  }
+  to {
+    left: 150%;
+  }
+}

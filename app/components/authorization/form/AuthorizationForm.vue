@@ -1,9 +1,22 @@
 <script setup lang="ts">
-import { Length } from '~/types/enum'
 import { useAuthForm } from '~/composables/auth/form'
 import { getFirstErrorMessageFromField } from '~/utils/validate'
+import type { AuthorizationForm } from '~/types/form.d'
 
-const { form, v$, mode, isAuthMode, hasError, isRegMode, clearForm } = useAuthForm()
+interface Props {
+  canCheckFilling?: boolean
+}
+
+const props = defineProps<Props>()
+
+interface Emits {
+  (e: 'submit:sign-up' | 'submit:sign-in', value: AuthorizationForm): void
+  (e: 'form-fill', value: boolean): void
+}
+
+const emit = defineEmits<Emits>()
+
+const { form, v$, mode, isAuthMode, isSomeFieldFilled, hasError, isRegMode, clearForm } = useAuthForm()
 
 const linkText = computed(() => isRegMode.value ? 'Войти' : 'Регистрация')
 const authText = computed(() => isRegMode.value ? 'Регистрация' : 'Авторизация')
@@ -15,9 +28,16 @@ function changeModeWithClean() {
   v$.value.$reset()
 }
 
-watch(form, () => {
-  console.log(v$)
-}, { deep: true})
+function submitForm() {
+  const event = isAuthMode.value ? 'submit:sign-in' : 'submit:sign-up'
+  emit(event, form)
+}
+
+if (props.canCheckFilling) {
+  watch(isSomeFieldFilled, (value) => {
+    emit('form-fill', value)
+  })
+}
 </script>
 
 <template>
@@ -31,18 +51,15 @@ watch(form, () => {
         </SharedVisualTransitionFade>
 
         <p class="text-sm text-center">
-          Войдите в аккаунт чтобы активировать все возможности
+          Войдите в аккаунт чтобы пользоваться всеми возможностями
         </p>
       </div>
 
-      <form class="w-150 flex flex-col max-md:size-full" @submit.prevent>
-        <SharedAccordion
-          :max-height="500"
-          :active="isRegMode"
-        >
+      <form class="w-150 flex flex-col max-md:size-full" @submit.prevent="submitForm">
+        <SharedAccordion :active="isRegMode">
           <div class="flex flex-col gap-6 mb-6">
             <SharedInput
-              v-model="form.firstName"
+              v-model.trim="form.firstName"
               label="Имя"
               :min-length="Length.TEXT"
               :max-length="Length.MAX"
@@ -54,7 +71,7 @@ watch(form, () => {
             />
 
             <SharedInput
-              v-model="form.lastName"
+              v-model.trim="form.lastName"
               label="Фамилия"
               :min-length="Length.TEXT"
               :max-length="Length.MAX"
@@ -69,7 +86,7 @@ watch(form, () => {
 
         <div class="flex flex-col gap-6 mb-6 max-md">
           <SharedInput
-            v-model="form.email"
+            v-model.trim="form.email"
             label="Электронный адрес"
             :min-length="Length.TEXT"
             :max-length="Length.MAX"
@@ -86,6 +103,7 @@ watch(form, () => {
             required
             :min-length="Length.PASSWORD"
             can-show-password
+            autocomplete
             :error="v$.password.$error"
             :error-text="getFirstErrorMessageFromField(v$.password)"
             @blur="v$.password.$touch()"
@@ -97,7 +115,8 @@ watch(form, () => {
           type="submit"
           theme="blue"
           class="
-            px-10 py-2 rounded-sm w-fit mx-auto max-md:w-full max-md:mt-auto max-md:py-3 max-md:text-xl max-md:rounded-xl
+            px-10 py-2 rounded-sm w-fit mx-auto max-md:w-full max-md:mt-auto max-md:py-3
+            max-md:text-xl max-md:rounded-xl
           "
           aria-label="Войти в аккаунт"
           :disabled="hasError"

@@ -6,17 +6,20 @@ import type { AnimationBindings } from '~/types/animations.d'
 export default defineNuxtPlugin(nuxtApp => {
   nuxtApp.vueApp.directive('animate', {
     created(el, binding: DirectiveBinding<AnimationBindings>) {
-      const { value } = binding
-
       const {
         duration = DEFAULT_ANIMATION_DURATION,
         animationName = 'fade-in-up',
         repeatOnScroll = false,
         rootMargin = '0px 0px 0px 0px',
-        delay = 300,
-      } = value || {}
+        disableInteraction = false,
+        delay = 300
+      } = binding.value || {}
 
       el.style.opacity = '0'
+
+      if (disableInteraction) {
+        el.style.pointerEvents = 'none'
+      }
 
       function animate() {
         el.style.animationDuration = `${duration}ms`
@@ -26,6 +29,11 @@ export default defineNuxtPlugin(nuxtApp => {
 
       el._onAnimationEnd = () => {
         el.style.opacity = ''
+
+        if (disableInteraction) {
+          el.style.pointerEvents = ''
+        }
+
         el.removeEventListener('animationend', el._onAnimationEnd)
       }
 

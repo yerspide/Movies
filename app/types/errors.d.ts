@@ -1,0 +1,14 @@
+export type ErrorStatusMessage =
+  | 'user_already_exists'
+  | 'email_exists'
+  | 'weak_password'
+  | 'over_request_rate_limit'
+  | 'email_address_invalid'
+
+export interface FetchResponseError {
+  statusCode: number
+  fatal: boolean
+  unhandled: boolean
+  statusMessage?: ErrorStatusMessage
+  cause?: unknown
+}

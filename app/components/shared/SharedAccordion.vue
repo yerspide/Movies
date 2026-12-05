@@ -1,36 +1,47 @@
 <script setup lang="ts">
+import type { VueClassType } from '~/types'
+
 interface Props {
   active: boolean
-  maxHeight: number
+  wrapperClass?: VueClassType
   opacityDurationMs?: number
-  maxHeightDurationMs?: number
+  heightDurationMs?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
   opacityDurationMs: 500,
-  maxHeightDurationMs: 2000
+  wrapperClass: '',
+  heightDurationMs: 500,
 })
 
-const maxHeight = computed(() => `${props.maxHeight}px`)
-const maxHeightDurationValue = computed(() => `${props.maxHeightDurationMs}ms`)
+const heightDurationValue = computed(() => `${props.heightDurationMs}ms`)
 const opacityDurationValue = computed(() => `${props.opacityDurationMs}ms`)
 </script>
 
 <template>
   <div class="tc-accordion-content" :class="{ active }">
-    <slot />
+    <div class="tc-accordion-inner">
+      <div :class="wrapperClass" class="flex flex-col">
+        <slot />
+      </div>
+    </div>
   </div>
 </template>
 
 <style lang="postcss" scoped>
 .tc-accordion-content {
-  overflow: hidden;
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  transition: max-height v-bind(maxHeightDurationValue) ease, opacity v-bind(opacityDurationValue) ease;
+  transition: grid-template-rows v-bind(heightDurationValue), opacity v-bind(opacityDurationValue);
+  transition-timing-function: ease;
+
+  .tc-accordion-inner {
+    min-height: 0;
+  }
 
   &.active {
-    max-height: v-bind(maxHeight);
+    grid-template-rows: 1fr;
     opacity: 1;
   }
 }

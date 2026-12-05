@@ -3,5 +3,6 @@ export interface AnimationBindings {
   duration?: number
   animationName?: string
   repeatOnScroll?: boolean
+  disableInteraction?: boolean
   rootMargin?: string
 }
