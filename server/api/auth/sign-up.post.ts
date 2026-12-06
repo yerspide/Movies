@@ -15,7 +15,7 @@ export default defineEventHandler(async event => {
   const isLastNameValid = lastName.trim().length > Length.TEXT
 
   if (!isEmailValid || !isPasswordValid || !isFirstNameValid || !isLastNameValid) {
-    throw createError({ status: 400, message: 'Не корректные поля email или password' })
+    throw createError({ status: 400, message: 'Данные не проходят валидацию' })
   }
 
   const response = await supabase.auth.signUp({ email, password })

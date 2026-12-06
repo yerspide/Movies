@@ -1,6 +1,3 @@
-<script setup lang="ts">
-</script>
-
 <template>
   <div class="absolute inset-0 bg-black/50 z-10 flex items-center justify-center">
     <span class="tc-loader" />

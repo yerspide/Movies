@@ -1,6 +1,6 @@
-import { defineStore } from "pinia"
 import type { Profile } from '#shared/types/user'
-import { getProfileByUid } from '~/api/auth/user'
+import { defineStore } from "pinia"
+import { getAuthProfileByUidApi } from '~/api/auth/user'
 import { useAuthUser } from "~/composables/auth/user"
 
 export const useAuthCurrentUserProfileStore = defineStore('AuthCurrentUserProfile', () => {
@@ -19,8 +19,8 @@ export const useAuthCurrentUserProfileStore = defineStore('AuthCurrentUserProfil
     try {
       loading.value = true
 
-      const data = await getProfileByUid({ uid: currentUserUid })
-      console.log(data)
+      const data = await getAuthProfileByUidApi({ uid: currentUserUid })
+
       profile.value = data
     } finally {
       loading.value = false

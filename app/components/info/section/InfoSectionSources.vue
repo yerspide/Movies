@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources';
+import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources'
 
 const sourceNamesList = Object.values(MOVIES_PATH_SOURCES).map(({ id, name }) => ({ id, name }))
 </script>

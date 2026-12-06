@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SHORT_TITLE } from '~/constants/app';
+import { SHORT_TITLE } from '~/constants/app'
 </script>
 
 <template>

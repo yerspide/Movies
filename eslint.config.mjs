@@ -4,6 +4,7 @@ export default withNuxt({
   files: ['**/*.{ts,tsx,vue}'],
   ignores: ['shared/types/supabase.d.ts'],
   rules: {
+    semi: ['error', 'never'],
     'no-restricted-imports': [
       'error',
       {

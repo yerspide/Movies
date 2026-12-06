@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LOGIN_PATH } from '~/constants/routes';
+import { LOGIN_PATH } from '~/constants/routes'
 import { useAuthUser } from '~/composables/auth/user'
 
 const { isLoggedIn } = useAuthUser()

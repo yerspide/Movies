@@ -61,6 +61,7 @@ if (props.canCheckFilling) {
             <SharedInput
               v-model.trim="form.firstName"
               label="Имя"
+              autocomplete="on"
               :min-length="Length.TEXT"
               :max-length="Length.MAX"
               :required="isRegMode"
@@ -73,6 +74,7 @@ if (props.canCheckFilling) {
             <SharedInput
               v-model.trim="form.lastName"
               label="Фамилия"
+              autocomplete="on"
               :min-length="Length.TEXT"
               :max-length="Length.MAX"
               :required="isRegMode"
@@ -91,6 +93,7 @@ if (props.canCheckFilling) {
             :min-length="Length.TEXT"
             :max-length="Length.MAX"
             required
+            autocomplete="on"
             :error="v$.email.$error"
             :error-text="getFirstErrorMessageFromField(v$.email)"
             @blur="v$.email.$touch()"
@@ -103,7 +106,7 @@ if (props.canCheckFilling) {
             required
             :min-length="Length.PASSWORD"
             can-show-password
-            autocomplete
+            autocomplete="on"
             :error="v$.password.$error"
             :error-text="getFirstErrorMessageFromField(v$.password)"
             @blur="v$.password.$touch()"

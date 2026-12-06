@@ -1,6 +1,6 @@
+import type { AuthUserToken, UserMainInfo } from '#shared/types/user'
 import { authUserSignUpApi } from '~/api/auth/user'
 import { USER_STATE_KEY } from '~/constants/state'
-import type { AuthUserToken, UserMainInfo } from '#shared/types/user'
 
 type StateType = UserMainInfo | null | undefined
 
@@ -9,13 +9,13 @@ export function useAuthUser() {
 
   /*
     undefined - пользователь с сервера еще не получен
-    null - сервер ответил что пользователь не авторизован - isSignedOut
+    null - сервер ответил что пользователь не авторизован - isLoggedOut
     { ... } - данные актуального пользователя - isLoggedIn
   */
   const userBaseInfo = useState<StateType>(USER_STATE_KEY, () => undefined)
 
   const isLoggedIn = computed(() => !!userBaseInfo.value)
-  const isSignedOut = computed(() => userBaseInfo.value === null)
+  const isLoggedOut = computed(() => userBaseInfo.value === null)
 
   function signUp(body: UserBaseInfo) {
     return authUserSignUpApi(body)
@@ -45,7 +45,7 @@ export function useAuthUser() {
   return {
     userBaseInfo,
     isLoggedIn,
-    isSignedOut,
+    isLoggedOut,
     signIn,
     signUp,
     signOut,

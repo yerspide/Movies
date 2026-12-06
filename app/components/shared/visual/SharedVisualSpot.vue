@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { VueClassType } from '~/types';
+import type { VueClassType } from '~/types'
 
 interface Props {
   bgClass: VueClassType

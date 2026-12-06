@@ -1,5 +1,5 @@
 <script lang="ts" setup generic="T extends string">
-import type { VueClassType } from "~/types/index";
+import type { VueClassType } from "~/types/index"
 
 interface Props {
   placeholder?: string
@@ -14,10 +14,11 @@ interface Props {
   isSearch?: boolean
   name?: string
   label?: string
+  autocomplete?: 'on' | 'off'
   canShowPassword?: boolean
 }
 
-const props = defineProps<Props>();
+const props = defineProps<Props>()
 
 const emit = defineEmits<{
   blur: [],
@@ -27,12 +28,12 @@ const emit = defineEmits<{
 
 const model = defineModel<T>("modelValue", {
   required: true,
-});
+})
 
 const inputRef = ref<HTMLInputElement>()
 
-const id = props.inputId || useId();
-const isFocused = ref(false);
+const id = props.inputId || useId()
+const isFocused = ref(false)
 const hasValue = computed(() => model.value.length)
 
 const isPasswordShown = ref(false)
@@ -78,6 +79,7 @@ function onFocus() {
         :name
         :maxlength="maxLength"
         :minlength="minLength"
+        :autocomplete="autocomplete"
         :class="inputClass"
         :aria-invalid="error || undefined"
         class="tc-input grow"
@@ -101,8 +103,9 @@ function onFocus() {
 
       <button
         v-if="canShowPassword && type === 'password'"
+        type="button"
         class="tc-input--toggle-password h-fit cursor-pointer text-xl w-7 shrink-0 mr-2 mt-1"
-        @click.stop.prevent="toggleInputPasswordType"
+        @click.prevent="toggleInputPasswordType"
       >
         <SharedVisualTransitionFade mode="out-in">
           <Icon
@@ -159,6 +162,16 @@ function onFocus() {
 
     &--toggle-password {
       margin-right:10px;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px var(--color-gray-900) inset;
+      -webkit-text-fill-color: var(--color-gray-100);
+      caret-color: var(--color-gray-100);
+      border-radius: var(--radius-md);
     }
   }
 

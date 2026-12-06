@@ -12,7 +12,7 @@ export const useSharedLoadingStore = defineStore('SharedLoadingStore', () => {
   }
 
   function $reset() {
-    isLoading.value = false
+    hideLoader()
   }
 
   return {

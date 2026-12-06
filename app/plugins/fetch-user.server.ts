@@ -1,11 +1,11 @@
-import { getAuthMeApi } from '~/api/auth/user'
+import { getAuthUserMeApi } from '~/api/auth/user'
 import { useAuthUser } from '~/composables/auth/user'
 
 export default defineNuxtPlugin(async () => {
   const { updateUserBaseInfoState } = useAuthUser()
   const headers = useRequestHeaders(['cookie'])
 
-  const { user } = await getAuthMeApi(headers)
+  const { user } = await getAuthUserMeApi(headers)
   updateUserBaseInfoState(user)
 })
 
