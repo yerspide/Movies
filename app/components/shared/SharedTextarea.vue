@@ -141,7 +141,7 @@ function onFocus() {
     }
 
     &::-webkit-scrollbar-thumb {
-      border-radius: 3px;
+      border-radius: var(--radius-xs);
       background-color: var(--color-gray-300);
     }
   }
