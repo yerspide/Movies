@@ -12,7 +12,9 @@ export function useAuthForm() {
   const form = reactive(getFormInitialValue())
   const isSomeFieldFilled = computed(() => Object.values(form).some(Boolean))
 
-  const { formRules } = useAuthFormRules({ condition: isRegMode })
+  const { getRuleByKeys } = useAuthFormRules({ condition: isRegMode })
+
+  const formRules = getRuleByKeys(['firstName', 'lastName', 'email', 'password'])
 
   const v$ = useVuelidate(formRules, form)
 

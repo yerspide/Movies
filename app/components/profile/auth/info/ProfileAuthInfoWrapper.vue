@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { getUserAvatarAlt, getUserFullname } from '~/utils/user'
 import type { Profile } from '~~/shared/types/user'
-import { getDatetimeAttr, getOnlyDate } from '~/utils/date'
+import { useAuthProfileGetters } from '~/composables/auth/profile/getters'
 
 interface Props {
   profile: Profile | null
@@ -11,49 +10,34 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const userFullname = computed(() => props.profile ? getUserFullname(props.profile) : '')
-const avatarAlt = computed(() => props.profile ? getUserAvatarAlt(props.profile) : '')
-
-const dateOfCreateOptions = computed(() => {
-  const date = props.profile?.created_at
-
-  if (date) {
-    return {
-      attr: getDatetimeAttr(date),
-      value: getOnlyDate(date)
-    }
-  }
-
-  return null
-})
+const { userFullname, avatarAlt, dateOfCreateOptions } = useAuthProfileGetters(computed(() => props.profile))
 </script>
 
 <template>
-  <div class="flex gap-10">
+  <div class="flex gap-10 max-lg:flex-col max-lg:items-center">
     <ProfileSharedAvatar
       :avatar-url="profile?.avatarUrl"
       :alt="avatarAlt"
-      :can-edit="isOwner"
       width="312"
       height="312"
       avatar-sizes="312px"
+      icon-class-size="text-8xl"
       size-class="size-72"
       :loading
       rounded-class="rounded-2xl"
-      edit-button-class="size-10 text-2xl rounded-sm absolute bottom-5 right-5"
     />
 
-    <div class="flex flex-col gap-10 grow min-w-0">
+    <div class="flex flex-col gap-10 grow min-w-0 max-lg:self-stretch max-lg:gap-5">
       <SharedSkeleton :loading>
         <template #skeleton="{ skeletonClass }">
-          <div class="rounded-full w-2/3 h-9" :class="skeletonClass" />
+          <div class="rounded-full w-2/3 h-9 max-lg:h-8" :class="skeletonClass" />
         </template>
 
-        <h1 class="flex items-end gap-3 text-3xl font-semibold max-w-full">
+        <h1 class="flex items-end gap-3 text-3xl font-semibold max-w-full max-lg:text-2xl">
           <span class="truncate" :title="userFullname">
             {{ userFullname }}
           </span>
-          <span class="text-2xl font-medium">
+          <span v-if="isOwner" class="text-2xl font-medium">
             (Вы)
           </span>
         </h1>

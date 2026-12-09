@@ -26,7 +26,7 @@ export function useAuthUser() {
   }
 
   async function signOut() {
-    await supabase.auth.signOut({ scope: 'global' })
+    await supabase.auth.signOut({ scope: 'local' })
     userBaseInfo.value = undefined
   }
 

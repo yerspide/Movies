@@ -1,30 +1,41 @@
 <script setup lang="ts">
-type Theme = 'red' | 'link' | 'blue' | 'gray'
+import type { VueClassType } from '~/types'
+
+type Theme = 'red' | 'link' | 'blue' | 'gray' | 'menu' | 'icon'
 
 interface Props {
   theme: Theme
-  centering?: boolean
+  customIconName?: string
+  iconClass?: VueClassType
+  type?: 'button' | 'submit' | 'reset'
 }
 
-const props = defineProps<Props>()
+defineProps<Props>()
 
 const themeList = computed<Record<Theme, string>>(() => ({
   red: 'bg-red-600 text-white hover:bg-red-700',
   link: 'text-blue-500 hover:text-blue-600',
   blue: 'bg-blue-600 hover:bg-blue-700 text-white',
-  gray: 'bg-gray-500 hover:bg-gray-700'
-}))
-
-const centeringClass = computed(() => ({
-  'flex items-center justify-center': props.centering
+  gray: 'bg-gray-500 hover:bg-gray-700',
+  menu: 'bg-gray-600 hover:bg-gray-700 text-white',
+  icon: 'bg-transparent hover:bg-gray-500 text-white'
 }))
 </script>
 
 <template>
   <button
-    class="cursor-pointer disabled:opacity-80 disabled:cursor-not-allowed"
-    :class="[themeList[theme], centeringClass]"
+    :type
+    class="cursor-pointer flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+    :class="themeList[theme]"
   >
-    <slot/>
+    <Icon
+      v-if="customIconName"
+      :name="customIconName"
+      :class="iconClass"
+    />
+
+    <div>
+      <slot />
+    </div>
   </button>
 </template>

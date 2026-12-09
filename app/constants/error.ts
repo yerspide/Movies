@@ -1,4 +1,4 @@
-import type { ErrorStatusMessage } from '~/types/errors.d'
+import type { ErrorStatusMessage } from '~/types/errors'
 
 export const ERROR_MESSAGES: Record<ErrorStatusMessage, string> = {
   user_already_exists: 'Пользователь с таким email уже зарегистрирован',

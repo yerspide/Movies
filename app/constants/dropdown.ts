@@ -1,0 +1,1 @@
+export const DEFAULT_HIDE_DROPDOWN_DELAY = 500

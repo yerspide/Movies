@@ -1,0 +1,15 @@
+.v-popper__inner {
+  background-color: var(--color-gray-500) !important;
+}
+
+.v-popper--theme-dropdown .v-popper__inner {
+  border: none !important;
+}
+
+.v-popper--theme-dropdown .v-popper__arrow-container {
+  display: none;
+}
+
+.tc-emoji-dropdown .v-popper__inner {
+  border-radius: 10px !important;
+}

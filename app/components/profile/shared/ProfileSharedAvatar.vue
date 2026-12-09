@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { IMAGE_ALLOWED_TYPES } from '#shared/constants/image'
+import { useFileDialog } from '@vueuse/core'
+import { useSharedImage } from '~/composables/shared/image'
 import type { VueClassType } from '~/types'
 
 interface Props {
@@ -12,61 +15,98 @@ interface Props {
   editButtonClass?: VueClassType
   sizeClass?: VueClassType
   roundedClass?: VueClassType
+  iconClassSize?: VueClassType
 }
 
 const props = defineProps<Props>()
 
+interface Emits {
+  uploadFile: [File]
+}
+
+const emit = defineEmits<Emits>()
+
+const { open: openFileDialog, reset: resetFiles, onChange: onChangeFile } = useFileDialog({
+  accept: IMAGE_ALLOWED_TYPES.join(','),
+  multiple: false
+})
+
 const avatarClasses = computed(() => [props.sizeClass, props.roundedClass])
 
-const isImageLoading = ref(false)
-const isImageError = ref(false)
+const {
+  isImageError,
+  isImageLoaded,
+  imageSrc,
+  onImageLoadedError,
+  onImageLoaded,
+  loadImageFromFile,
+  validateImageFileWithNotification
+} = useSharedImage()
 
-function onImageLoading() {
-  isImageLoading.value = true
-  isImageError.value = false
+const imageSource = computed(() => String(imageSrc.value || '') || props.avatarUrl)
+
+function handleUpload(file?: File) {
+  if (!file) {
+    return
+  }
+
+  if (validateImageFileWithNotification(file)) {
+    loadImageFromFile(file)
+
+    resetFiles()
+    emit('uploadFile', file)
+  }
 }
 
-function onImageLoadingError() {
-  isImageLoading.value = false
-  isImageError.value = true
-}
+onChangeFile((files) => handleUpload(files?.[0]))
 </script>
 
 <template>
   <SharedSkeleton :loading>
     <template #skeleton="{ skeletonClass }">
-      <div
-        class="rounded-xl"
-        :class="[skeletonClass, avatarClasses]"
-      />
+      <div :class="[skeletonClass, avatarClasses]" />
     </template>
 
     <template #default>
       <div class="shrink-0 relative overflow-hidden bg-gray-900 outline outline-gray-400" :class="avatarClasses">
-
         <NuxtImg
-          v-if="avatarUrl"
-          :src="avatarUrl"
-
+          v-if="imageSource"
+          v-show="isImageLoaded"
+          :src="imageSource"
           :alt
           :sizes="avatarSizes"
           preset="q80"
-          class="h-full mx-auto"
-          @load="onImageLoading"
-          @error="onImageLoadingError"
+          class="h-full mx-auto object-contain"
+          @load="onImageLoaded"
+          @error="onImageLoadedError"
         />
 
-        <Icon v-if="!avatarUrl" name="custom:user" class="absolute top-1/2 left-1/2 -translate-1/2 text-[3em]" />
+        <LazySharedSkeleton
+          v-if="imageSource && !isImageLoaded"
+          loading
+          :class="avatarClasses"
+          class="absolute size-full z-2"
+        />
 
-        <SharedButton
+        <LazyIcon
+          v-if="!imageSource || isImageError"
+          name="custom:user"
+          :class="iconClassSize"
+          class="absolute top-1/2 left-1/2 -translate-1/2"
+        />
+
+        <LazySharedButton
           v-if="canEdit"
           v-animate="{ delay: 300 }"
           theme="gray"
+          type="button"
           :class="editButtonClass"
+          class="justify-center"
           title="Изменить фотографию"
+          @click="openFileDialog"
         >
           <Icon name="custom:upload" />
-        </SharedButton>
+        </LazySharedButton>
       </div>
     </template>
   </SharedSkeleton>

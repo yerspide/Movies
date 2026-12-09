@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuthForm } from '~/composables/auth/form'
-import { getFirstErrorMessageFromField } from '~/utils/validate'
 import type { AuthorizationForm } from '~/types/form.d'
+import { getFirstErrorMessageFromField } from '~/utils/validate/rules'
 
 interface Props {
   canCheckFilling?: boolean
@@ -128,7 +128,7 @@ if (props.canCheckFilling) {
         </SharedButton>
       </form>
 
-      <p class="font-medium text-sm max-md:text-lg max-md:text-center">
+      <p class="flex gap-2 font-medium text-sm max-md:text-lg max-md:text-center">
         Впервые здесь?
         <SharedButton theme="link" @click="changeModeWithClean">
           {{ linkText }}

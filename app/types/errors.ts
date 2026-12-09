@@ -12,3 +12,8 @@ export interface FetchResponseError {
   statusMessage?: ErrorStatusMessage
   cause?: unknown
 }
+
+export enum PictureValidateErrors {
+  INVALID_SIZE,
+  INVALID_EXTENSION
+}

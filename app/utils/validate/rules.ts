@@ -28,5 +28,5 @@ export function getRuleEmail(message = 'Введите корректный emai
 }
 
 export function getFirstErrorMessageFromField<T>(field: T & { $errors: ErrorObject[] }) {
-  return toValue(field.$errors[0]?.$message || '')
+  return toValue(field.$errors?.[0]?.$message || '')
 }

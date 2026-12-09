@@ -1,8 +1,10 @@
 <script lang="ts" setup>
+import { storeToRefs } from 'pinia'
 import { useWindowScroll, useWindowSize, watchDebounced } from '@vueuse/core'
 import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'
 import { PAGES_LIST } from '~/constants/pages'
 import { useAuthUser } from '~/composables/auth/user'
+import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
 
 interface Props {
   canHide?: boolean
@@ -11,6 +13,8 @@ interface Props {
 const props = defineProps<Props>()
 
 const { isLoggedIn } = useAuthUser()
+const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
+const { loading: currentProfileLoading } = storeToRefs(authCurrentUserProfileStore)
 
 const menuActive = ref(false)
 const searchStr = ref('')
@@ -41,7 +45,7 @@ watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAU
 
 <template>
   <header
-    class="bg-black transition-transform duration-600 shadow-xl shadow-black/40"
+    class="bg-black transition-transform duration-600 shadow-xl shadow-black/40 w-without-scrollbar"
     :class="{ '-translate-y-100': canHideByScroll }"
   >
     <div class="relative py-4 overflow-hidden">
@@ -81,6 +85,14 @@ watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAU
               class="max-lg:hidden"
             />
 
+            <SharedSkeleton v-if="isLoggedIn" :loading="currentProfileLoading">
+              <template #skeleton="{ skeletonClass }">
+                <div class="size-10 shrink-0 rounded-full" :class="skeletonClass" />
+              </template>
+
+              <ProfileAuthOwnerAvatar :distance="10" />
+            </SharedSkeleton>
+
             <div class="hidden max-lg:block">
               <SharedButtonMenu
                 v-model:active="menuActive"
@@ -98,6 +110,7 @@ watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAU
             :active="menuActive"
             :max-height-duration-ms="300"
             wrapper-class="pt-4 gap-4"
+            :inert="!menuActive"
             class="z-2 hidden flex-col gap-4 max-lg:flex"
           >
             <SharedHeaderLinks :items="PAGES_LIST" class="gap-4" />

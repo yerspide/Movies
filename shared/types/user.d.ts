@@ -31,3 +31,5 @@ export interface AuthUserToken {
 export interface ProfileRequestUid {
   uid: string
 }
+
+export type ProfileUpdateOptions = Omit<Profile, 'created_at' | 'uid' | 'email'>

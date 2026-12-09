@@ -85,7 +85,9 @@ export default defineNuxtConfig({
     '~/assets/css/animations.css',
     '~/assets/css/transition.css',
     '~/assets/css/notification.css',
-    '~/assets/css/classes.css'
+    '~/assets/css/classes.css',
+    '~/assets/css/floating-vue.css',
+    'floating-vue/dist/style.css'
   ],
   modules: [
     '@pinia/nuxt',

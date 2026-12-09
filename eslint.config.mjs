@@ -22,6 +22,7 @@ export default withNuxt({
         ]
       }
     ],
+    'vue/no-v-html': 'off',
     '@typescript-eslint/no-import-type-side-effects': 'error',
     '@typescript-eslint/no-useless-constructor': 'warn',
     '@typescript-eslint/no-unused-vars': 'warn',

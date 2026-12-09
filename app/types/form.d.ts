@@ -5,4 +5,6 @@ export interface AuthorizationForm extends UserSignInfo {
   lastName: string
 }
 
+export type RuleKey = 'firstName' | 'lastName' | 'email' | 'password' | 'about'
+
 export type AuthMode = 'auth' | 'reg'

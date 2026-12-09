@@ -4,6 +4,7 @@ import { useAuthUser } from '~/composables/auth/user'
 import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
 import { SHORT_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
+import { useAuthUserProfileStore } from '~/store/auth/user-profile'
 import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
 
 definePageMeta({
@@ -11,30 +12,38 @@ definePageMeta({
   middleware: 'check-authorization'
 })
 
+const { userBaseInfo } = useAuthUser()
+
+const route = useRoute()
+const routeUid = computed(() => route.params.uid as string)
+
+const isOwner = computed(() => userBaseInfo.value?.uid === routeUid.value)
+
+const authUserProfileStore = useAuthUserProfileStore()
+const { loading, profile } = storeToRefs(authUserProfileStore)
+const { fetchProfileByUid } = authUserProfileStore
+
+const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
+const { profile: profileOwner } = storeToRefs(authCurrentUserProfileStore)
+const { fetchProfile: fetchProfileOwner } = useAuthCurrentUserProfileStore()
+
 useHead({
   title: `${SHORT_TITLE} - профиль пользователя`,
 })
 
-const { userBaseInfo } = useAuthUser()
-
-const route = useRoute()
-const routeUid = computed(() => route.params.uid)
-
-const isOwner = computed(() => userBaseInfo.value?.uid === routeUid.value)
-
-const authCurrentUserProfile = useAuthCurrentUserProfileStore()
-const { loading, profile } = storeToRefs(authCurrentUserProfile)
-const { fetchProfile: fetchProfileOwner } = authCurrentUserProfile
-
-useSharedPageIndexing('noindex, nofollow')
-
 useLazyAsyncData(`profile-${routeUid.value}`, async () => {
-  if (isOwner.value) {
+  // В случае первого захода в профиль после авторизации плагин 02.fetch-profile-current не сможет
+  // подгрузить профиль текущего юзера. Подгружаем его вручную
+  if (!profileOwner.value) {
     await fetchProfileOwner()
   }
 
+  await fetchProfileByUid(routeUid.value)
+
   return true
 })
+
+useSharedPageIndexing('noindex, nofollow')
 </script>
 
 <template>
@@ -44,10 +53,10 @@ useLazyAsyncData(`profile-${routeUid.value}`, async () => {
   >
     <section class="container">
       <ProfileAuthInfoWrapper
-      class="pt-10"
-      :loading
-      :profile="profile"
-      :is-owner
+        class="pt-10"
+        :loading
+        :profile="profile"
+        :is-owner
       />
     </section>
   </div>

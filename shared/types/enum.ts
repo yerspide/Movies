@@ -6,3 +6,6 @@ export enum Length {
   MAX = 45
 }
 
+export enum Numbers {
+  IMAGE_SIZE = 10_485_760, // 10MB
+}

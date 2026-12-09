@@ -12,6 +12,14 @@
   --breakpoint-xl: 1280px;
 }
 
+:root {
+  --width-without-scrollbar: 100%;
+}
+
+@theme {
+  --spacing-without-scrollbar: var(--width-without-scrollbar);
+}
+
 @utility container {
   margin-inline: auto;
   padding-inline: 2.5rem;

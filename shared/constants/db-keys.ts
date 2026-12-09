@@ -1,3 +1,4 @@
 export const DB_KEYS = {
-  PROFILES: 'profiles'
+  PROFILES: 'profiles',
+  PICTURES: 'pictures'
 } as const
