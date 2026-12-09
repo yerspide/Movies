@@ -6,14 +6,14 @@ export function validate(file: File) {
   const isValidSize = file.size < Numbers.IMAGE_SIZE
   const isValidExtencion = IMAGE_ALLOWED_TYPES.includes(file.type)
 
+  const errors: PictureValidateErrors[] = []
+
   if (isValidSize && isValidExtencion) {
     return {
       value: true,
-      errors: []
+      errors
     }
   }
-
-  const errors = []
 
   if (!isValidExtencion) {
     errors.push(PictureValidateErrors.INVALID_EXTENSION)

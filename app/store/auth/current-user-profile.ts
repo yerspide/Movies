@@ -1,7 +1,7 @@
 import type { ProfileUpdateOptions } from '#shared/types/user'
 import { defineStore } from "pinia"
 import { updateAuthProfileApi } from '~/api/auth/user'
-import { useAuthStoreUserProfile } from '~/composables/auth/profile/store'
+import { useAuthProfileStore } from '~/composables/auth/profile/store'
 import { useAuthUser } from "~/composables/auth/user"
 import { useSharedRequest } from '~/composables/shared/request'
 
@@ -11,7 +11,7 @@ export const useAuthCurrentUserProfileStore = defineStore('AuthCurrentUserProfil
 
   const { onRequest } = useSharedRequest()
 
-  const { loading, profile, fetchProfileByUid, $reset } = useAuthStoreUserProfile()
+  const { loading, profile, fetchProfileByUid, $reset } = useAuthProfileStore()
 
   function fetchProfile() {
     if (!currentUserUid.value) {

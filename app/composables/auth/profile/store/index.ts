@@ -1,7 +1,7 @@
 import type { Profile } from '#shared/types/user'
 import { getAuthProfileByUidApi } from '~/api/auth/user'
 
-export function useAuthStoreUserProfile() {
+export function useAuthProfileStore() {
   const loading = ref(false)
   const profile = ref<Profile | null>(null)
 
