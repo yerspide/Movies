@@ -10,11 +10,15 @@ export const useAuthUserProfileStore = defineStore('AuthUserProfile', () => {
 
   const { loading, profile, fetchProfileByUid: fetchByUid, $reset } = useAuthProfileStore()
 
+  function syncProfileWithCurrent() {
+    profile.value = cloneObject(profileOwner.value)
+  }
+
   function fetchProfileByUid(uid: string) {
     // Профиль текущего пользователя и любого пользователя по uid одинаковый
     // в случае если хотим получить текущего юзера берем из стора текущего юзера
     if (profileOwner.value?.uid === uid) {
-      profile.value = cloneObject(profileOwner.value)
+      syncProfileWithCurrent()
 
       return
     }
@@ -26,6 +30,7 @@ export const useAuthUserProfileStore = defineStore('AuthUserProfile', () => {
     loading,
     profile,
     fetchProfileByUid,
+    syncProfileWithCurrent,
     $reset
   }
 })

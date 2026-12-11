@@ -46,7 +46,7 @@ export function useSharedImage() {
   }
 
   function loadImageFromFile(file: File) {
-    resetState()
+    resetImageState()
 
     const reader = new FileReader()
     reader.readAsDataURL(file)
@@ -76,7 +76,7 @@ export function useSharedImage() {
     isImageError.value = true
   }
 
-  function resetState() {
+  function resetImageState() {
     isImageLoaded.value = false
     isImageError.value = false
   }
@@ -88,6 +88,7 @@ export function useSharedImage() {
     onImageLoadedError,
     onImageLoaded,
     loadImageFromFile,
+    resetImageState,
     uploadImage,
     validateImageFileWithNotification
   }

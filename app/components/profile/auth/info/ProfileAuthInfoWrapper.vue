@@ -74,8 +74,11 @@ const { userFullname, avatarAlt, dateOfCreateOptions } = useAuthProfileGetters(c
               Почта: {{ profile.email }}
             </p>
 
-            <p v-if="profile?.about" class="mt-3 word-break max-w-200 leading-5">
-              О себе: {{ profile.about }}
+            <p v-if="profile?.about" class="flex flex-col gap-2 mt-3 max-w-200 leading-5">
+              О себе:
+              <span class="block word-break white-space-pre-wrap text-sm">
+                {{ profile.about }}
+              </span>
             </p>
           </article>
         </template>

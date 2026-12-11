@@ -6,6 +6,7 @@ import { SHORT_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { useAuthUserProfileStore } from '~/store/auth/user-profile'
 import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
+import { useAuthProfileGetters } from '~/composables/auth/profile/getters'
 
 definePageMeta({
   layout: 'main',
@@ -20,15 +21,19 @@ const routeUid = computed(() => route.params.uid as string)
 const isOwner = computed(() => userBaseInfo.value?.uid === routeUid.value)
 
 const authUserProfileStore = useAuthUserProfileStore()
-const { loading, profile } = storeToRefs(authUserProfileStore)
+const { loading: loadingProfile, profile } = storeToRefs(authUserProfileStore)
 const { fetchProfileByUid } = authUserProfileStore
 
 const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
-const { profile: profileOwner } = storeToRefs(authCurrentUserProfileStore)
+const { profile: profileOwner, loading: loadingProfileOwner } = storeToRefs(authCurrentUserProfileStore)
 const { fetchProfile: fetchProfileOwner } = useAuthCurrentUserProfileStore()
 
+const loading = computed(() => loadingProfile.value || loadingProfileOwner.value)
+
+const { userFullname } = useAuthProfileGetters(computed(() => profile.value))
+
 useHead({
-  title: `${SHORT_TITLE} - профиль пользователя`,
+  title: `${SHORT_TITLE} - профиль пользователя ${userFullname.value}`,
 })
 
 useLazyAsyncData(`profile-${routeUid.value}`, async () => {

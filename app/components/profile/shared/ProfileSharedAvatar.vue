@@ -40,6 +40,7 @@ const {
   onImageLoadedError,
   onImageLoaded,
   loadImageFromFile,
+  resetImageState,
   validateImageFileWithNotification
 } = useSharedImage()
 
@@ -57,6 +58,9 @@ function handleUpload(file?: File) {
     emit('uploadFile', file)
   }
 }
+
+// Если картинка изменилась сбрасываем состояние чтобы отобразить скелетон на время ее загрузки
+watch(() => props.avatarUrl, resetImageState)
 
 onChangeFile((files) => handleUpload(files?.[0]))
 </script>
@@ -76,7 +80,7 @@ onChangeFile((files) => handleUpload(files?.[0]))
           :alt
           :sizes="avatarSizes"
           preset="q80"
-          class="h-full mx-auto object-contain"
+          class="h-full mx-auto object-cover"
           @load="onImageLoaded"
           @error="onImageLoadedError"
         />

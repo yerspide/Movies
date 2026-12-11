@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia'
 import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
+import { SHORT_TITLE } from '~/constants/app'
 
 definePageMeta({
   middleware: ['check-authorization'],
@@ -11,6 +12,11 @@ definePageMeta({
 
 const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
 const { profile, loading } = storeToRefs(authCurrentUserProfileStore)
+const { updateProfile } = authCurrentUserProfileStore
+
+useHead({
+  title: `${SHORT_TITLE} - настройки пользователя`,
+})
 
 useSharedPageIndexing('noindex, nofollow')
 </script>
@@ -22,7 +28,11 @@ useSharedPageIndexing('noindex, nofollow')
         Здесь вы можете изменить всю информацию о&nbsp;себе
       </h1>
 
-      <ProfileAuthInfoFormChange :profile :loading />
+      <ProfileAuthInfoFormChange
+        :profile
+        :loading
+        @submit="(event) => updateProfile(event.form, event.file)"
+      />
     </div>
   </div>
 </template>

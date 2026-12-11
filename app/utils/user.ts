@@ -1,4 +1,5 @@
 import { unite } from '~/utils/text'
+import { AVATARS_STORAGE_PATH_START } from '#shared/constants/storage'
 
 export function getUserFullname(fields: Profile) {
   return unite([fields.firstName, fields.lastName])
@@ -13,5 +14,6 @@ export function getUserAvatarAlt(fields: Profile) {
 export function getUserUploadAvatarPath(uid: string, fileName: string) {
   const extension = fileName.split('.').at(-1) || 'webp'
 
-  return `/avatar/${uid}/${crypto.randomUUID()}.${extension}`
+  return `${AVATARS_STORAGE_PATH_START}/${uid}/${crypto.randomUUID()}.${extension}`
 }
+

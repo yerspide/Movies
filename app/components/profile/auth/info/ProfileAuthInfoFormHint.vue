@@ -10,7 +10,7 @@ const HINT_LIST = [
   <div class="relative overflow-hidden px-3 pb-3 bg-gray-700 col-span-2">
     <div class="relative flex flex-col gap-5 z-2">
       <div
-        v-animate="{ delay: 200, animationName: 'fade-in-left' }"
+        v-animate="{ delay: 600, animationName: 'fade-in-left' }"
         class="rounded-full py-1.5 px-3 mt-3 text-sm bg-blue-400 w-fit ml-auto"
       >
         Подсказка
@@ -20,7 +20,7 @@ const HINT_LIST = [
         <li
           v-for="(text, idx) in HINT_LIST"
           :key="idx"
-          v-animate="{ delay: 700 * (idx + 1), animationName: 'fade-in-up' }"
+          v-animate="{ delay: 1000 * (idx + 1), animationName: 'fade-in-up' }"
           v-html="text"
         />
       </ul>

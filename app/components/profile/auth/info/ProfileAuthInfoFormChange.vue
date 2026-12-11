@@ -5,9 +5,6 @@ import type { ProfileUpdateOptions } from '#shared/types/user'
 import { useVuelidate } from '@vuelidate/core'
 import { cloneObject, isObjectEqual } from '~/utils'
 import { getFirstErrorMessageFromField } from '~/utils/validate/rules'
-import { useSharedImage } from '~/composables/shared/image'
-import { useAuthUser } from '~/composables/auth/user'
-import { getUserUploadAvatarPath } from '~/utils/user'
 
 interface Props {
   profile?: ProfileUpdateOptions | null
@@ -16,6 +13,12 @@ interface Props {
 
 const props = defineProps<Props>()
 
+interface Emits {
+  submit: [{ form: ProfileUpdateOptions, file?: File }]
+}
+
+const emit = defineEmits<Emits>()
+
 const form = ref<ProfileUpdateOptions>({
   firstName: '',
   lastName: '',
@@ -23,18 +26,10 @@ const form = ref<ProfileUpdateOptions>({
   about: ''
 })
 
-const { userBaseInfo } = useAuthUser()
-
-const { uploadImage } = useSharedImage()
-
-function onUploadImage(file: File) {
-  const path = getUserUploadAvatarPath(userBaseInfo.value!.uid, file.name)
-
-  uploadImage({ path, file })
-}
-
 const { getRuleByKeys } = useAuthFormRules()
 const formRules = getRuleByKeys(['firstName', 'lastName', 'about'])
+
+const file = ref<File>()
 
 const v$ = useVuelidate(formRules, form)
 
@@ -42,14 +37,28 @@ const isSaveActionDisabled = computed(() => props.profile && isObjectEqual(props
 
 const showLoading = computed(() => !props.profile || props.loading)
 
+function onSubmit() {
+  emit('submit', {
+    form: form.value,
+    file: file.value
+  })
+}
+
 whenever(() => props.profile, (actualData) => {
-  form.value = cloneObject({ ...actualData, about: '' })
+  const clonedData = cloneObject(actualData)
+
+  form.value = {
+    firstName: clonedData.firstName,
+    lastName: clonedData.lastName,
+    about: clonedData.about ?? '',
+    avatarUrl: clonedData.avatarUrl
+  }
 }, { immediate: true, once: true })
 </script>
 
 <template>
   <div class="grid grid-cols-5 gap-10 justify-between max-xl:flex max-xl:flex-col">
-    <form class="flex flex-col col-span-3" @submit.prevent>
+    <form class="flex flex-col col-span-3" @submit.prevent="onSubmit">
       <div class="flex gap-10 max-lg:flex-col max-lg:items-center">
         <div class="flex flex-col gap-1">
           <ProfileSharedAvatar
@@ -64,7 +73,7 @@ whenever(() => props.profile, (actualData) => {
             :loading="showLoading"
             rounded-class="rounded-2xl"
             edit-button-class="size-10 text-2xl rounded-sm absolute bottom-5 right-5"
-            @upload-file="onUploadImage"
+            @upload-file="file = $event"
           />
 
           <p class="text-sm text-center">
@@ -117,12 +126,14 @@ whenever(() => props.profile, (actualData) => {
             </template>
 
             <SharedTextarea
-              v-model="form.about!"
+              v-model.trim="form.about!"
               label="Расскажите о себе"
               :min-length="Length.TEXT"
               :max-length="Length.TEXTAREA"
               has-emoji-picker
               :error="v$.about.$error"
+              input-class="h-40"
+              :max-rows="15"
               :error-text="getFirstErrorMessageFromField(v$.about)"
               @input="v$.about.$reset()"
               @blur="v$.about.$touch()"

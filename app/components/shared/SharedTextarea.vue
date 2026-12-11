@@ -10,7 +10,7 @@ interface Props {
   errorText?: string
   maxLength?: number
   minLength?: number
-  rows?: number
+  maxRows?: number
   name?: string
   label?: string
   autocomplete?: 'on' | 'off'
@@ -43,6 +43,21 @@ function onFocus() {
   isFocused.value = true
   emit('focus')
 }
+
+function truncateMaxRows() {
+  const rows = model.value.split('\n')
+  if (props.maxRows && rows.length > props.maxRows) {
+    model.value = rows.slice(0, props.maxRows).join('\n') as T
+  }
+}
+
+function onInput() {
+  if (props.maxRows) {
+    truncateMaxRows()
+  }
+
+  emit('input')
+}
 </script>
 
 <template>
@@ -59,13 +74,12 @@ function onFocus() {
         :name
         :maxlength="maxLength"
         :minlength="minLength"
-        :rows
         :autocomplete="autocomplete"
         :class="inputClass"
         :aria-invalid="error || undefined"
         :aria-describedby="error && errorText ? errorId : undefined"
         class="tc-textarea"
-        @input="emit('input')"
+        @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
       />
@@ -148,7 +162,6 @@ function onFocus() {
 
   &.has-label {
     .tc-textarea {
-      min-height: 140px;
       padding: 24px 10px 8px;
     }
   }
