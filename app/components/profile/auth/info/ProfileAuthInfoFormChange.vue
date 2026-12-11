@@ -3,7 +3,7 @@ import { whenever } from '@vueuse/core'
 import { useAuthFormRules } from '~/composables/auth/form-rules'
 import type { ProfileUpdateOptions } from '#shared/types/user'
 import { useVuelidate } from '@vuelidate/core'
-import { cloneObject, isObjectEqual } from '~/utils'
+import { cloneObject } from '~/utils'
 import { getFirstErrorMessageFromField } from '~/utils/validate/rules'
 
 interface Props {
@@ -29,11 +29,21 @@ const form = ref<ProfileUpdateOptions>({
 const { getRuleByKeys } = useAuthFormRules()
 const formRules = getRuleByKeys(['firstName', 'lastName', 'about'])
 
+
 const file = ref<File>()
 
-const v$ = useVuelidate(formRules, form)
+const isSaveActionDisabled = computed(() => {
+  if (!props.profile) {
+    return false
+  }
 
-const isSaveActionDisabled = computed(() => props.profile && isObjectEqual(props.profile, form.value))
+  const formKeys = Object.keys(form.value) as Array<keyof ProfileUpdateOptions>
+  // Разрешаем сохранение в случае загруженного файла или изменение одного из полей формы
+  return !!file.value || formKeys.every((key) => props.profile![key] === form.value[key])
+})
+
+
+const v$ = useVuelidate(formRules, form)
 
 const showLoading = computed(() => !props.profile || props.loading)
 
@@ -131,9 +141,9 @@ whenever(() => props.profile, (actualData) => {
               :min-length="Length.TEXT"
               :max-length="Length.TEXTAREA"
               has-emoji-picker
-              :error="v$.about.$error"
               input-class="h-40"
               :max-rows="15"
+              :error="v$.about.$error"
               :error-text="getFirstErrorMessageFromField(v$.about)"
               @input="v$.about.$reset()"
               @blur="v$.about.$touch()"
