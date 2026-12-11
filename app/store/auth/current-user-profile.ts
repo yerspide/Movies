@@ -40,7 +40,6 @@ export const useAuthCurrentUserProfileStore = defineStore('AuthCurrentUserProfil
       if (avatarFile) {
         const { url } = await uploadAvatar(avatarFile)
 
-        console.log(url)
         avatarUrl = url || body.avatarUrl
       }
 
