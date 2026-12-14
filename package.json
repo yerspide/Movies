@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "npx tsc --noEmit",
-    "generate:types": "node script/generate-types.mjs"
+    "pk-generate:types": "openapi-typescript https://api.poiskkino.dev/documentation-json -o ./shared/types/poiskkino.d.ts",
+    "supabase-generate:types": "node script/generate-types.mjs",
+    "generate:types": "npm run pk-generate:types && npm run supabase-generate:types"
   },
   "dependencies": {
     "@kyvg/vue3-notification": "^3.4.2",
@@ -25,6 +27,7 @@
     "@vueuse/nuxt": "^15.0.0",
     "floating-vue": "^5.4.0",
     "nuxt": "^4.6.4",
+    "openapi-fetch": "^0.17.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.45",
     "vue-router": "^5.4.0",
@@ -37,12 +40,13 @@
     "dotenv-cli": "^11.1.0",
     "eslint": "^10.15.0",
     "husky": "^9.1.7",
+    "openapi-typescript": "^7.13.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
     "typescript-eslint": "^8.73.0",
     "vue-tsc": "^3.3.14"
   },
   "overrides": {
-    "h3": "1.x.x"
+    "h3": "1.x.x",
+    "typescript":"5.9.3"
   }
 }

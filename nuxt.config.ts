@@ -73,6 +73,8 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
+      poiskkinoBaseUrl: process.env.NUXT_PUBLIC_POISKKINO_BASE_URL,
+      poiskkinoApiToken: process.env.NUXT_PUBLIC_POISKKINO_API_TOKEN,
       supabase: {
         url: process.env.NUXT_SUPABASE_PROJECT_URL,
         key: process.env.NUXT_SUPABASE_PUBLISH_KEY
