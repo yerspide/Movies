@@ -126,7 +126,7 @@ function onFocus() {
 
     <span
       v-if="error && errorText"
-      class="text-red-700 text-sm"
+      class="text-red-700 text-sm w-fit"
     >
       {{ errorText }}
     </span>

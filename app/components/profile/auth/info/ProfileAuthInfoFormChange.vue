@@ -67,72 +67,84 @@ whenever(() => props.profile, (actualData) => {
 </script>
 
 <template>
-  <div class="grid grid-cols-5 gap-10 justify-between max-xl:flex max-xl:flex-col">
-    <form class="flex flex-col col-span-3" @submit.prevent="onSubmit">
-      <div class="flex gap-10 max-lg:flex-col max-lg:items-center">
-        <div class="flex flex-col gap-1">
-          <ProfileSharedAvatar
-            :avatar-url="form?.avatarUrl"
-            alt="Фотография пользователя"
-            can-edit
-            width="312"
-            height="312"
-            avatar-sizes="312px"
-            icon-class-size="text-8xl"
-            size-class="size-72"
-            :loading="showLoading"
-            rounded-class="rounded-2xl"
-            edit-button-class="size-10 text-2xl rounded-sm absolute bottom-5 right-5"
-            @upload-file="file = $event"
-          />
+  <div>
+    <form class="flex flex-col gap-7" @submit.prevent="onSubmit">
+      <div class="grid items-start grid-cols-[222px_1fr] gap-8 max-lg:justify-items-center max-lg:grid-cols-1">
+        <div class="flex w-fit flex-col items-center gap-3">
+          <div class="rounded-2xl border border-white/10 bg-gray-950/60 p-1.5">
+            <ProfileSharedAvatar
+              :avatar-url="form?.avatarUrl"
+              alt="Фотография пользователя"
+              can-edit
+              width="208"
+              height="208"
+              avatar-sizes="208px"
+              icon-class-size="text-8xl"
+              size-class="size-52"
+              :loading="showLoading"
+              rounded-class="rounded-2xl"
+              edit-button-class="size-10 rounded-xl absolute bottom-4 right-4"
+              @upload-file="file = $event"
+            />
+          </div>
 
-          <p class="text-sm text-center">
-            Фото вашего профиля
-          </p>
+          <SharedSkeleton :loading>
+            <template #skeleton="{ skeletonClass }">
+              <div class="flex flex-col gap-2 mt-2 max-lg:gap-3.5">
+                <div v-for="i in 2" :key="i" class="h-2 w-40 rounded-full" :class="skeletonClass" />
+              </div>
+            </template>
+
+            <p class="max-w-52 text-center text-xs leading-5 text-gray-500">
+              Нажмите на значок загрузки, чтобы выбрать новое фото профиля.
+            </p>
+          </SharedSkeleton>
         </div>
 
-        <div class="flex flex-col gap-10 grow max-lg:self-stretch">
+        <div class="flex w-full min-w-0 flex-col gap-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <SharedSkeleton :loading="showLoading">
+              <template #skeleton="{ skeletonClass }">
+                <div class="h-12.5 w-full rounded-md" :class="skeletonClass" />
+              </template>
+
+              <SharedInput
+                v-model.trim="form.firstName"
+                label="Имя"
+                autocomplete="on"
+                :min-length="Length.TEXT"
+                :max-length="Length.MAX"
+                required
+                :error="v$.firstName.$error"
+                :error-text="getFirstErrorMessageFromField(v$.firstName)"
+                @blur="v$.firstName.$touch()"
+                @input="v$.firstName.$reset()"
+              />
+            </SharedSkeleton>
+
+            <SharedSkeleton :loading="showLoading">
+              <template #skeleton="{ skeletonClass }">
+                <div class="h-12.5 w-full rounded-md" :class="skeletonClass" />
+              </template>
+
+              <SharedInput
+                v-model.trim="form.lastName"
+                label="Фамилия"
+                autocomplete="on"
+                :min-length="Length.TEXT"
+                :max-length="Length.MAX"
+                required
+                :error="v$.lastName?.$error"
+                :error-text="getFirstErrorMessageFromField(v$.lastName)"
+                @blur="v$.lastName.$touch()"
+                @input="v$.lastName.$reset()"
+              />
+            </SharedSkeleton>
+          </div>
+
           <SharedSkeleton :loading="showLoading">
             <template #skeleton="{ skeletonClass }">
-              <div class="h-12.5 w-full rounded-md" :class="skeletonClass" />
-            </template>
-
-            <SharedInput
-              v-model.trim="form.firstName"
-              label="Имя"
-              autocomplete="on"
-              :min-length="Length.TEXT"
-              :max-length="Length.MAX"
-              required
-              :error="v$.firstName.$error"
-              :error-text="getFirstErrorMessageFromField(v$.firstName)"
-              @blur="v$.firstName.$touch()"
-              @input="v$.firstName.$reset()"
-            />
-          </SharedSkeleton>
-
-          <SharedSkeleton :loading="showLoading">
-            <template #skeleton="{ skeletonClass }">
-              <div class="h-12.5 w-full rounded-md" :class="skeletonClass" />
-            </template>
-
-            <SharedInput
-              v-model.trim="form.lastName"
-              label="Фамилия"
-              autocomplete="on"
-              :min-length="Length.TEXT"
-              :max-length="Length.MAX"
-              required
-              :error="v$.lastName?.$error"
-              :error-text="getFirstErrorMessageFromField(v$.lastName)"
-              @blur="v$.lastName.$touch()"
-              @input="v$.lastName.$reset()"
-            />
-          </SharedSkeleton>
-
-          <SharedSkeleton :loading="showLoading">
-            <template #skeleton="{ skeletonClass }">
-              <div class="h-35 w-full rounded-md" :class="skeletonClass" />
+              <div class="h-52 w-full rounded-md" :class="skeletonClass" />
             </template>
 
             <SharedTextarea
@@ -141,7 +153,7 @@ whenever(() => props.profile, (actualData) => {
               :min-length="Length.TEXT"
               :max-length="Length.TEXTAREA"
               has-emoji-picker
-              input-class="h-40"
+              input-class="h-36"
               :max-rows="15"
               :error="v$.about.$error"
               :error-text="getFirstErrorMessageFromField(v$.about)"
@@ -152,27 +164,20 @@ whenever(() => props.profile, (actualData) => {
 
           <SharedSkeleton :loading="showLoading">
             <template #skeleton="{ skeletonClass }">
-              <div class="rounded-md h-12 w-full" :class="skeletonClass" />
+              <div class="rounded-xl h-12 w-full" :class="skeletonClass" />
             </template>
 
             <SharedButton
               type="submit"
               theme="blue"
               :disabled="isSaveActionDisabled"
-              class="rounded-md p-3 justify-center"
+              class="rounded-xl p-3 justify-center font-semibold"
             >
-              Сохранить
+              {{ isSaveActionDisabled ? 'Изменений нет' : 'Сохранить изменения' }}
             </SharedButton>
           </SharedSkeleton>
         </div>
       </div>
     </form>
-
-    <SharedSkeleton :loading="showLoading">
-      <template #skeleton="{ skeletonClass }">
-        <div class="rounded-xl col-span-2" :class="skeletonClass" />
-      </template>
-      <ProfileAuthInfoFormHint v-animate="{ duration: 500 }" class="rounded-xl" />
-    </SharedSkeleton>
   </div>
 </template>

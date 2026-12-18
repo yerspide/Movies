@@ -6,6 +6,9 @@ import { FILE_PATH as SUPABASE_FILE_TYPES_PATH } from './script/constants/supaba
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-19',
   devtools: { enabled: false },
+  experimental: {
+    payloadExtraction: true
+  },
   app: {
     rootId: 'movies-app',
     head: {

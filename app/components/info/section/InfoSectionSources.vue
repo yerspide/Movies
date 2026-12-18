@@ -32,6 +32,7 @@ const sourceNamesList = Object.values(MOVIES_PATH_SOURCES).map(({ id, name }) =>
 
     <div class="flex flex-col gap-10 container">
       <h2
+        v-animate="{ delay: 400 }"
         class="text-4xl font-bold text-center max-lg:text-2xl max-md:text-xl"
       >
         Источники данных

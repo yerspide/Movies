@@ -26,7 +26,7 @@ const { fetchProfileByUid } = authUserProfileStore
 
 const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
 const { profile: profileOwner, loading: loadingProfileOwner } = storeToRefs(authCurrentUserProfileStore)
-const { fetchProfile: fetchProfileOwner } = useAuthCurrentUserProfileStore()
+const { fetchProfile: fetchProfileOwner } = authCurrentUserProfileStore
 
 const loading = computed(() => loadingProfile.value || loadingProfileOwner.value)
 
@@ -53,12 +53,12 @@ useSharedPageIndexing('noindex, nofollow')
 
 <template>
   <div
-    class="min-h-screen bg-linear-to-b from-gray-900 to-gray-800"
+    class="relative min-h-screen overflow-hidden bg-gray-950 text-gray-100"
     :class="HEADER_PADDING_CLASSES"
   >
-    <section class="container">
+    <section class="container py-12 max-sm:py-8">
       <ProfileAuthInfoWrapper
-        class="pt-10"
+        class="pt-4"
         :loading
         :profile="profile"
         :is-owner

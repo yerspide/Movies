@@ -15,7 +15,7 @@ const { userFullname, avatarAlt, dateOfCreateOptions } = useAuthProfileGetters(c
 
 const { signOut } = useAuthUser()
 
-async function onSignOut() {
+function onSignOut() {
   onRequest(async () => {
     await signOut()
     await navigateTo(LOGIN_PATH)

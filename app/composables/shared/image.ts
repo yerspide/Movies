@@ -77,6 +77,8 @@ export function useSharedImage() {
   }
 
   function resetImageState() {
+    imageSrc.value = ''
+
     isImageLoaded.value = false
     isImageError.value = false
   }

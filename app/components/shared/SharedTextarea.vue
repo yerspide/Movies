@@ -78,7 +78,7 @@ function onInput() {
         :class="inputClass"
         :aria-invalid="error || undefined"
         :aria-describedby="error && errorText ? errorId : undefined"
-        class="tc-textarea"
+        class="tc-textarea tc-scrollbar-thin-custom"
         @input="onInput"
         @focus="onFocus"
         @blur="onBlur"
@@ -144,19 +144,6 @@ function onInput() {
 
     &:focus {
       outline: none;
-    }
-
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border-radius: var(--radius-xs);
-      background-color: var(--color-gray-300);
     }
   }
 

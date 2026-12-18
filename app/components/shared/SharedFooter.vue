@@ -1,25 +1,105 @@
 <script setup lang="ts">
 import { DEVELOPMENT_START_FROM_YEAR, SHORT_TITLE } from '~/constants/app'
-import { getYearsRangeTextWithCurrent } from '~/utils/time'
 import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources'
+import { getYearsRangeTextWithCurrent } from '~/utils/time'
+import { ROOT_PATH } from '~/constants/routes'
+import { FOOTER_NAVIGATION_LINKS } from '~/constants/footer'
+import { POISKKINO_OPEN_API_LINK } from '~/constants/links'
 
-const curentYear = (new Date).getFullYear()
+const route = useRoute()
 
-const yearRange = getYearsRangeTextWithCurrent(DEVELOPMENT_START_FROM_YEAR, curentYear)
+const currentYear = new Date().getFullYear()
+const yearRange = getYearsRangeTextWithCurrent(DEVELOPMENT_START_FROM_YEAR, currentYear)
 
-const SOURCES_NAME = Object.values(MOVIES_PATH_SOURCES).map(({ name }) => name).join(', ')
+const dataSources = Object.values(MOVIES_PATH_SOURCES)
 </script>
 
 <template>
-  <footer class="container">
-    <div class="flex flex-col gap-4 border-t border-gray-600 py-4">
-      <SharedLogo class="self-end" />
+  <footer class="relative overflow-hidden border-t border-white/10 bg-gray-950 text-gray-300">
+    <div class="container py-12 max-sm:py-9">
+      <div class="grid gap-10 grid-cols-3 max-lg:grid-cols-1">
+        <div class="flex flex-col gap-5">
+          <NuxtLink
+            :to="ROOT_PATH"
+            class="inline-flex rounded-lg transition-opacity"
+            :class="{ 'hover:opacity-80': route.path !== ROOT_PATH }"
+            active-class="cursor-default"
+          >
+            <SharedLogo />
+          </NuxtLink>
 
-      <p class="font-medium max-w-1/2 max-xl:max-w-full max-md:text-xs">
-        {{ SHORT_TITLE }} &#169; {{ yearRange }} — сервис, предоставляющий структурированные данные о&nbsp;кино. Агрегация
-        из&nbsp;открытых источников ({{ SOURCES_NAME }}). Все права на&nbsp;оригинальные материалы принадлежат
-        их&nbsp;правообладателям.
-      </p>
+          <p class="max-w-md text-sm leading-6 text-gray-400">
+            Исследуйте мир кино и&nbsp;сериалов: знакомьтесь с&nbsp;историями, находите новые жанры
+            и&nbsp;выбирайте, что посмотреть дальше.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
+            Разделы
+          </h2>
+
+          <nav>
+            <ul class="flex flex-col gap-3">
+              <li v-for="link in FOOTER_NAVIGATION_LINKS" :key="link.path">
+                <NuxtLink
+                  :to="link.path"
+                  class="text-sm text-gray-400 transition-colors hover:text-cyan-300"
+                >
+                  {{ link.label }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
+            О данных
+          </h2>
+
+          <p class="text-sm leading-6 text-gray-400">
+            Каталог получает сведения о&nbsp;фильмах и&nbsp;сериалах через
+            <NuxtLink
+              :to="POISKKINO_OPEN_API_LINK"
+              target="_blank"
+              class="font-medium text-cyan-300 transition-colors hover:text-cyan-200 hover:underline"
+            >
+              PoiskKino API
+            </NuxtLink>.
+
+            Доступность полей зависит от&nbsp;данных, предоставленных API.
+          </p>
+
+          <ul class="flex flex-wrap gap-2">
+            <li
+              v-for="source in dataSources"
+              :key="source.id"
+              class="
+                inline-flex items-center gap-2 rounded-full border border-white/10
+                bg-white/5 px-3 py-1.5 text-xs text-gray-400
+              "
+            >
+              <span class="size-1.5 rounded-full" :class="source.spotClass" />
+              {{ source.name }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="
+          mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-gray-500
+        "
+      >
+        <p>
+          © {{ yearRange }} {{ SHORT_TITLE }}. Все права на оригинальные материалы принадлежат правообладателям.
+        </p>
+
+        <p>
+          Сделано для любителей кино
+        </p>
+      </div>
     </div>
   </footer>
 </template>

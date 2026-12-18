@@ -6,17 +6,17 @@ export function useAuthProfileGetters(profile: ComputedRef<Profile | null>) {
   const avatarAlt = computed(() => (profile.value ? getUserAvatarAlt(profile.value) : ''))
 
   const dateOfCreateOptions = computed<DateTextOptions | null>(() => {
-      const date = profile.value?.created_at
+    const date = profile.value?.created_at
 
-      if (date) {
-        return {
-          attr: getDatetimeAttr(date),
-          value: getOnlyDate(date)
-        }
+    if (date) {
+      return {
+        attr: getDatetimeAttr(date),
+        value: getOnlyDate(date)
       }
+    }
 
-      return null
-    })
+    return null
+  })
 
   return {
     userFullname,

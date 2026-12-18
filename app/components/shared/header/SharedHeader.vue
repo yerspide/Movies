@@ -5,12 +5,15 @@ import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'
 import { PAGES_LIST } from '~/constants/pages'
 import { useAuthUser } from '~/composables/auth/user'
 import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
+import { ROOT_PATH } from '~/constants/routes'
 
 interface Props {
   canHide?: boolean
 }
 
 const props = defineProps<Props>()
+
+const route = useRoute()
 
 const { isLoggedIn } = useAuthUser()
 const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
@@ -45,43 +48,50 @@ watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAU
 
 <template>
   <header
-    class="bg-black transition-transform duration-600 shadow-xl shadow-black/40 w-without-scrollbar"
-    :class="{ '-translate-y-100': canHideByScroll }"
+    class="
+      w-without-scrollbar border-b border-white/10 bg-gray-950 shadow-lg
+      shadow-black/20 transition-transform duration-500 will-change-transform
+    "
+    :class="{
+      '-translate-y-100': canHideByScroll,
+      'rounded-b-xl': menuActive
+    }"
   >
-    <div class="relative py-4 overflow-hidden">
-      <div class="container flex flex-col">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-10">
+    <div class="relative overflow-hidden">
+      <div class="container relative flex flex-col">
+        <div class="flex min-h-20 items-center justify-between gap-6 max-md:min-h-16 max-sm:gap-3">
+          <div class="flex min-w-0 items-center gap-8 max-xl:gap-5">
             <NuxtLink
-              v-animate="{ delay: 300, animationName: 'fade-in-left' }"
-              to="/"
-              aria-label="Перейти на главную страницу"
+              :to="ROOT_PATH"
+              aria-label="На главную страницу"
+              class="shrink-0 rounded-xl transition-opacity"
+              :class="{ 'hover:opacity-80': route.path !== ROOT_PATH }"
+              active-class="cursor-default"
               @click="closeMenu"
             >
               <SharedLogo />
             </NuxtLink>
 
-            <nav class="max-lg:hidden">
-              <SharedHeaderLinks
-                v-animate="{ delay: 600, animationName: 'fade-in-left' }"
-                :items="PAGES_LIST"
-                class="gap-3"
-              />
+            <nav
+              v-animate="{ animationName: 'fade-in-right' }"
+              aria-label="Главная навигация"
+              class="rounded-full border border-white/10 bg-white/5 p-1 max-lg:hidden"
+            >
+              <SharedHeaderLinks :items="PAGES_LIST" />
             </nav>
           </div>
 
-          <div class="flex items-center gap-3 z-2">
+          <div class="z-2 flex shrink-0 items-center gap-3 max-sm:gap-2">
             <LazySharedInput
               v-if="isLoggedIn"
               v-model="searchStr"
-              v-animate="{ delay: 600, animationName: 'fade-in-right' }"
-              label="Поиск"
-              class="w-100 max-xl:w-80 max-md:w-40 max-sm:hidden"
+              label="Поиск по людям"
+              class="w-64 max-xl:w-52 max-lg:hidden"
             />
 
             <LazySharedHeaderLoginLink
               v-if="!isLoggedIn"
-              v-animate="{ delay: 800, animationName: 'fade-in-right' }"
+              v-animate="{ animationName: 'fade-in-left' }"
               class="max-lg:hidden"
             />
 
@@ -94,12 +104,7 @@ watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAU
             </SharedSkeleton>
 
             <div class="hidden max-lg:block">
-              <SharedButtonMenu
-                v-model:active="menuActive"
-                v-animate="{ delay: 500, animationName: 'fade-in-left', disableInteraction: true }"
-                :size="25"
-                class="size-10 p-1"
-              />
+              <SharedButtonMenu v-model:active="menuActive" :size="22" />
             </div>
           </div>
 
@@ -108,31 +113,39 @@ watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAU
         <ClientOnly>
           <LazySharedAccordion
             :active="menuActive"
-            :max-height-duration-ms="300"
-            wrapper-class="pt-4 gap-4"
+            :height-duration-ms="250"
+            :opacity-duration-ms="200"
+            wrapper-class="gap-3 border-t border-white/10 py-4"
             :inert="!menuActive"
-            class="z-2 hidden flex-col gap-4 max-lg:flex"
+            class="z-2 hidden flex-col max-lg:flex"
           >
-            <SharedHeaderLinks :items="PAGES_LIST" class="gap-4" />
+            <nav aria-label="Мобильная навигация">
+              <SharedHeaderLinks :items="PAGES_LIST" />
+            </nav>
 
-            <LazySharedHeaderLoginLink v-if="!isLoggedIn" />
+            <LazySharedInput
+              v-if="isLoggedIn"
+              v-model="searchStr"
+              label="Поиск по людям"
+              class="w-full"
+            />
+
+            <LazySharedHeaderLoginLink v-if="!isLoggedIn" class="max-lg:w-full" />
           </LazySharedAccordion>
         </ClientOnly>
       </div>
 
       <LazySharedVisualSpot
-        v-animate="{ delay: 1300 }"
-        bg-class="bg-blue-300"
-        size-class="size-30"
-        blur-class="blur-[100px]"
-        class="absolute top-10 -left-10"
+        bg-class="bg-cyan-300"
+        size-class="size-24"
+        blur-class="blur-[90px]"
+        class="absolute -left-10 top-0 opacity-30"
       />
       <LazySharedVisualSpot
-        v-animate="{ delay: 1300, animationName: 'fade-in-down' }"
-        bg-class="bg-red-300"
-        size-class="size-30"
-        blur-class="blur-[120px]"
-        class="absolute -top-10 left-1/2"
+        bg-class="bg-violet-300"
+        size-class="size-24"
+        blur-class="blur-[100px]"
+        class="absolute -right-10 -top-8 opacity-20"
       />
     </div>
   </header>

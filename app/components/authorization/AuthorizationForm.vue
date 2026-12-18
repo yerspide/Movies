@@ -2,6 +2,7 @@
 import { useAuthForm } from '~/composables/auth/form'
 import type { AuthorizationForm } from '~/types/form.d'
 import { getFirstErrorMessageFromField } from '~/utils/validate/rules'
+import { useAuthAuthorizationText } from '~/composables/auth/authorization-text'
 
 interface Props {
   canCheckFilling?: boolean
@@ -11,15 +12,20 @@ const props = defineProps<Props>()
 
 interface Emits {
   (e: 'submit:sign-up' | 'submit:sign-in', value: AuthorizationForm): void
-  (e: 'form-fill', value: boolean): void
+  (e: 'form-fill'): void
 }
 
 const emit = defineEmits<Emits>()
 
 const { form, v$, mode, isAuthMode, isSomeFieldFilled, hasError, isRegMode, clearForm } = useAuthForm()
 
-const linkText = computed(() => isRegMode.value ? 'Войти' : 'Регистрация')
-const authText = computed(() => isRegMode.value ? 'Регистрация' : 'Авторизация')
+const {
+  linkText,
+  authText,
+  introText,
+  submitText,
+  switchPrompt
+} = useAuthAuthorizationText(isRegMode)
 
 function changeModeWithClean() {
   mode.value = isAuthMode.value ? 'reg' : 'auth'
@@ -34,30 +40,34 @@ function submitForm() {
 }
 
 if (props.canCheckFilling) {
-  watch(isSomeFieldFilled, (value) => {
-    emit('form-fill', value)
-  })
+  watch(isSomeFieldFilled, () => emit('form-fill'))
 }
 </script>
 
 <template>
-  <div class="relative overflow-hidden gap-3 p-4 rounded-xl bg-gray-700 max-md:rounded-none">
-    <div class="relative z-2 flex flex-col gap-8 max-md:h-full">
-      <div class="flex flex-col gap-2">
+  <div
+    class="
+      relative w-full overflow-hidden rounded-2xl border border-white/10 bg-gray-900/80 p-7 max-sm:p-5
+    "
+  >
+    <div class="relative z-2 flex flex-col gap-7">
+      <div class="flex flex-col gap-3">
         <SharedVisualTransitionFade mode="out-in">
-          <p :key="authText" class="text-2xl font-semibold text-center">
+          <h2 :key="authText" class="text-3xl font-bold tracking-tight text-white max-sm:text-2xl">
             {{ authText }}
-          </p>
+          </h2>
         </SharedVisualTransitionFade>
 
-        <p class="text-sm text-center">
-          Войдите в аккаунт чтобы пользоваться всеми возможностями
-        </p>
+        <SharedVisualTransitionFade mode="out-in">
+          <p :key="introText" class="text-sm leading-6 text-gray-400">
+            {{ introText }}
+          </p>
+        </SharedVisualTransitionFade>
       </div>
 
-      <form class="w-150 flex flex-col max-md:size-full" @submit.prevent="submitForm">
+      <form class="flex w-full flex-col" @submit.prevent="submitForm">
         <SharedAccordion :active="isRegMode">
-          <div class="flex flex-col gap-6 mb-6">
+          <div class="mb-6 flex flex-col gap-5">
             <SharedInput
               v-model.trim="form.firstName"
               label="Имя"
@@ -86,7 +96,7 @@ if (props.canCheckFilling) {
           </div>
         </SharedAccordion>
 
-        <div class="flex flex-col gap-6 mb-6 max-md">
+        <div class="mb-6 flex flex-col gap-5">
           <SharedInput
             v-model.trim="form.email"
             label="Электронный адрес"
@@ -99,6 +109,7 @@ if (props.canCheckFilling) {
             @blur="v$.email.$touch()"
             @input="v$.email.$reset()"
           />
+
           <SharedInput
             v-model="form.password"
             label="Пароль"
@@ -116,21 +127,26 @@ if (props.canCheckFilling) {
 
         <SharedButton
           type="submit"
-          theme="blue"
-          class="
-            px-10 py-2 rounded-sm w-fit mx-auto max-md:w-full max-md:mt-auto max-md:py-3
-            max-md:text-xl max-md:rounded-xl
-          "
-          aria-label="Войти в аккаунт"
+          theme="cyan"
+          class="mt-1 w-full justify-center rounded-xl px-5 py-3.5 text-base font-semibold"
+          :aria-label="submitText"
           :disabled="hasError"
         >
-          Войти
+          {{ submitText }}
         </SharedButton>
       </form>
 
-      <p class="flex gap-2 font-medium text-sm max-md:text-lg max-md:text-center">
-        Впервые здесь?
-        <SharedButton theme="link" @click="changeModeWithClean">
+      <p
+        class="
+          flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-5 text-sm text-gray-400
+        "
+      >
+        {{ switchPrompt }}
+        <SharedButton
+          theme="link"
+          class="font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+          @click="changeModeWithClean"
+        >
           {{ linkText }}
         </SharedButton>
       </p>

@@ -1,26 +1,33 @@
 <script setup lang="ts">
 import { useCanonicalLink } from '~/composables/shared/canonical-link'
-import { useOgMeta } from '~/composables/shared/og-meta'
+import { useSharedAllMeta } from '~/composables/shared/all-meta'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
+import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '~/constants/app'
 
 definePageMeta({
   layout: 'main'
 })
 
+useSharedAllMeta({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION
+})
 useCanonicalLink()
-useOgMeta()
 </script>
 
 <template>
-  <div class="flex flex-col gap-15">
+  <div class="flex flex-col gap-24 max-md:gap-16">
     <section>
       <InfoSectionMain :class="HEADER_PADDING_CLASSES" />
     </section>
     <section>
-      <InfoSectionSources />
+      <InfoSectionFeatures />
     </section>
     <section>
       <InfoSectionDemoMovie />
+    </section>
+    <section>
+      <InfoSectionSources />
     </section>
   </div>
 </template>

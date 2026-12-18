@@ -1146,7 +1146,7 @@ export interface components {
             /** @description Сколько страниц всего */
             pages: number;
         };
-        Movie: {
+        MovieDto: {
             id: number;
             name?: string | null;
             rating?: number | null;
@@ -1159,7 +1159,7 @@ export interface components {
             /** Format: date-time */
             createdAt?: string | null;
             personId: number;
-            movie?: components["schemas"]["Movie"] | null;
+            movie?: components["schemas"]["MovieDto"] | null;
         };
         PersonAwardCursorDocsResponseDtoV1_5: {
             docs: components["schemas"]["PersonAward"][];

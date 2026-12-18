@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
 import { SHORT_TITLE } from '~/constants/app'
-import { ROOT_PATH, PROFILE_PATH } from '~/constants/routes'
+import { HEADER_PADDING_CLASSES } from '~/constants/classes'
+import { PROFILE_PATH } from '~/constants/routes'
 import { useAuthUser } from '~/composables/auth/user'
 import { useSharedNotification } from '~/composables/shared/notification'
 import type { AuthorizationForm } from '~/types/form.d'
@@ -13,7 +14,8 @@ useHead({
 })
 
 definePageMeta({
-  middleware: 'check-authorization'
+  middleware: 'check-authorization',
+  layout: 'main'
 })
 
 const isFormFilling = ref(false)
@@ -85,30 +87,36 @@ useSharedPageIndexing('noindex, nofollow')
 </script>
 
 <template>
-  <div
-    class="
-      relative flex items-center justify-center size-full min-h-screen
-      bg-linear-to-b from-gray-900 to-gray-800
-      max-md:items-stretch
-    "
+  <section
+    :class="HEADER_PADDING_CLASSES"
+    class="relative grow overflow-hidden bg-gray-950 text-gray-100"
   >
-    <NuxtLink
-      v-animate="{ animationName: 'fade-in-right', delay: 1000 }"
-      :to="ROOT_PATH"
-      class="absolute top-3 left-3 max-md:z-3"
-    >
-      <SharedButton theme="gray" class="rounded-xl p-3 max-md:text-xs max-md:p-2">
-        Вернуться на главную
-      </SharedButton>
-    </NuxtLink>
-
-    <AuthorizationForm
-      v-animate
-      class="max-md:w-full max-md:pt-14"
-      can-check-filling
-      @submit:sign-up="onSignUp"
-      @submit:sign-in="onSignIn"
-      @form-fill="isFormFilling = $event"
+    <NuxtImg
+      src="/images/avengers-endgame-poster.png"
+      alt="Задний фон - постер фильма"
+      width="600"
+      height="890"
+      preset="q80"
+      sizes="600px"
+      class="select-none absolute right-0 top-0 w-1/2 object-cover opacity-5 blur-md max-lg:hidden"
     />
-  </div>
+
+    <div
+      class="
+        container flex max-w-5xl flex-col items-center py-14 text-center max-md:py-10 max-sm:py-8
+      "
+    >
+      <div class="w-full max-w-150">
+        <AuthorizationForm
+          v-animate
+          can-check-filling
+          @submit:sign-up="onSignUp"
+          @submit:sign-in="onSignIn"
+          @form-fill="isFormFilling = true"
+        />
+      </div>
+
+      <AuthorizationBenefits class="mt-12 w-full max-w-4xl max-sm:mt-9" />
+    </div>
+  </section>
 </template>

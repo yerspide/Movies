@@ -26,6 +26,8 @@ interface Emits {
 
 const emit = defineEmits<Emits>()
 
+const avatarContainer = ref<HTMLElement | null>(null)
+
 const { open: openFileDialog, reset: resetFiles, onChange: onChangeFile } = useFileDialog({
   accept: IMAGE_ALLOWED_TYPES.join(','),
   multiple: false
@@ -59,10 +61,30 @@ function handleUpload(file?: File) {
   }
 }
 
-// Если картинка изменилась сбрасываем состояние чтобы отобразить скелетон на время ее загрузки
-watch(() => props.avatarUrl, resetImageState)
+// Из под кэша nuxt image может не генерировать событие @load, делаем его поведение принудительно
+function syncImageStateFromElement() {
+  const image = avatarContainer.value?.querySelector('img')
+
+  if (!image?.complete) {
+    return
+  }
+
+  if (image.naturalWidth > 0) {
+    onImageLoaded()
+  } else {
+    onImageLoadedError()
+  }
+}
+
+watch(() => props.avatarUrl, (newUrl, oldUrl) => {
+  if (newUrl !== oldUrl) {
+    resetImageState()
+  }
+})
 
 onChangeFile((files) => handleUpload(files?.[0]))
+
+onMounted(syncImageStateFromElement)
 </script>
 
 <template>
@@ -72,11 +94,18 @@ onChangeFile((files) => handleUpload(files?.[0]))
     </template>
 
     <template #default>
-      <div class="shrink-0 relative overflow-hidden bg-gray-900 outline outline-gray-400" :class="avatarClasses">
+      <div
+        ref="avatarContainer"
+        class="shrink-0 relative overflow-hidden bg-gray-900 outline outline-gray-400"
+        :class="avatarClasses"
+      >
         <NuxtImg
           v-if="imageSource"
           v-show="isImageLoaded"
+          :key="imageSource"
           :src="imageSource"
+          :width
+          :height
           :alt
           :sizes="avatarSizes"
           preset="q80"
@@ -86,7 +115,7 @@ onChangeFile((files) => handleUpload(files?.[0]))
         />
 
         <LazySharedSkeleton
-          v-if="imageSource && !isImageLoaded"
+          v-if="imageSource && !isImageLoaded && !isImageError"
           loading
           :class="avatarClasses"
           class="absolute size-full z-2"

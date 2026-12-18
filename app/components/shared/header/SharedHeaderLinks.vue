@@ -6,17 +6,31 @@ interface Props {
 }
 
 defineProps<Props>()
+
+const route = useRoute()
+
+function isActive(path: string) {
+  return route.path.startsWith(path)
+}
 </script>
 
 <template>
-  <ul class="flex items-center max-lg:flex-col max-lg:items-stretch">
+  <ul class="flex gap-1 max-lg:flex-col max-lg:items-stretch max-lg:gap-1">
     <li v-for="link in items" :key="link.id">
-      <AuthorizationLinkWithFallback
-        :fallback-to="link.path"
-        class="px-3 py-2 rounded-sm hover:bg-gray-700 transition-colors max-lg:block"
+      <NuxtLink
+        :to="link.path"
+        class="
+          flex rounded-full px-4 py-2 text-sm font-medium transition-colors
+          duration-200 max-lg:w-full max-lg:rounded-xl max-lg:px-4 max-lg:py-3
+        "
+        :class="
+          isActive(link.path)
+          ? 'bg-white/10 text-white'
+          : 'text-gray-400 hover:bg-white/10 hover:text-white'
+        "
       >
         {{ link.name }}
-      </AuthorizationLinkWithFallback>
+      </NuxtLink>
     </li>
   </ul>
 </template>
