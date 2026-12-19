@@ -6,12 +6,14 @@ import { usePoiskKinoSharedFilterGenresOptions } from '~/composables/poiskkino/s
 import { usePoiskKinoMoviePageable } from '~/composables/poiskkino/shared/movie-pageable'
 import { usePoiskkinoSharedQuery } from '~/composables/poiskkino/shared/query'
 import { usePoiskKinoSharedGenresStore } from '~/store/poiskkino/shared/genres'
-import type { MovieType } from '~/types/poiskkino'
+import type { MovieType, MoviesDto } from '~/types/poiskkino'
 import { TRIGGER_FILTERS_REQUEST_BY_DELAY } from '~/constants/poiskkino'
+import { CINEMA_SEARCH_PATH } from '~/constants/routes'
 
 interface Props {
   defaultContentType: MovieType
   eyebrow: string
+  searchTargetText: string
   heading: string
   description: string
   catalogName: string
@@ -38,7 +40,7 @@ const { options: genresOptions } = usePoiskKinoSharedFilterGenresOptions(genresL
 // Добавляем задержку применения изменений чтобы при случае ввода в инпут не спамить запросами
 const requestQueryDebounced = refDebounced(requestQuery, TRIGGER_FILTERS_REQUEST_BY_DELAY)
 
-const { data: moviesData, error: moviesError, pending: isMoviesLoading } = await usePoiskkinoFetch(
+const { data: moviesData, error: moviesError, pending: isMoviesLoading } = await usePoiskkinoFetch<MoviesDto>(
   `poiskkino-${props.defaultContentType}`,
     () => getMoviesListPageable(requestQuery.value),
   {
@@ -70,7 +72,7 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
     <div class="container py-12 max-sm:py-8">
       <SharedPageHead class="mb-9 mt-8 max-w-2xl">
         <template #eyebrow>
-           {{ eyebrow }}
+          {{ eyebrow }}
         </template>
 
         <template #title>
@@ -79,6 +81,15 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
 
         <template #description>
           {{ description }}
+        </template>
+
+        <template #after>
+          <p class="text-base">
+            Попробуйте так же
+            <NuxtLink :to="CINEMA_SEARCH_PATH" class="text-cyan-300 hover:text-cyan-400">
+              поиск по названиям
+            </NuxtLink>
+          </p>
         </template>
       </SharedPageHead>
 

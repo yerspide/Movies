@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { MOVIE_CARD_GENRES_MAX } from '~/constants/poiskkino'
-import type { MovieDto } from '~/types/poiskkino'
+import type { MovieDto, MovieSearchDto } from '~/types/poiskkino'
 import { getMovieName } from '~/utils/movie'
 
+type CommonMovieDto = (MovieDto | MovieSearchDto) & { id: number }
+
 interface Props {
-  movie?: MovieDto & { id: number }
+  movie?: CommonMovieDto
   loading?: boolean
   detailRoute?: string
 }
@@ -35,7 +37,7 @@ const posterUrl = computed(() => props.movie?.poster?.url || props.movie?.poster
         bg-gray-900/80 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/40
       "
     >
-      <div class="relative h-full overflow-hidden bg-gray-800">
+      <div class="relative aspect-3/4 h-full overflow-hidden bg-gray-800">
         <NuxtImg
           v-if="posterUrl"
           :src="posterUrl"

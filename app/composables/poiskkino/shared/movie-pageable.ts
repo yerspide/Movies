@@ -2,7 +2,7 @@ import { getMoviesListPageable } from '~/api/poiskkino'
 import type { MoviesDto } from '~/types/poiskkino'
 
 export function usePoiskKinoMoviePageable(
-  { data, requestQuery }: { data: Ref<MoviesDto>, requestQuery: ComputedRef<RequestQuery> }
+  { data, requestQuery }: { data: Ref<MoviesDto | undefined>, requestQuery: ComputedRef<RequestQuery> }
 ) {
   const movies = ref(data.value?.docs ?? [])
   const nextCursor = ref(data.value?.next)
@@ -21,7 +21,7 @@ export function usePoiskKinoMoviePageable(
       // В случае обновления данных поддерживаем актуальные значения
       movies.value = response?.docs ?? []
       nextCursor.value = response?.next
-      hasNextPage.value = response?.hasNext
+      hasNextPage.value = !!response?.hasNext
       loadingMoreErrorMessage.value = ''
     },
     { immediate: true }

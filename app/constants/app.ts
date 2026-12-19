@@ -13,6 +13,8 @@ export const DEFAULT_SERIALS_TITLE = `${SHORT_TITLE} - новинки сериа
 export const DEFAULT_SERIALS_DESCRIPTION =
   'Ищите сериалы по жанру, году и рейтингу. Смотрите сезоны, актёрский состав, оценки, подробности из PoiskKino.'
 
+export const DEFAULT_CINEMA_SEARCH_TITLE = 'Поиск фильмов и сериалов'
+export const DEFAULT_CINEMA_SEARCH_DESCRIPTION = 'Найдите фильм или сериал по названию в каталоге'
 
 export const DEVELOPMENT_START_FROM_YEAR = 2026
 export const WATCH_DEBOUNCE_CALLBACK_DEFAULT = 100

@@ -11,5 +11,9 @@
     <p class="mt-3 leading-7 text-gray-400">
       <slot name="description" />
     </p>
+
+    <div v-if="$slots.after" class="mt-6">
+      <slot name="after" />
+    </div>
   </div>
 </template>

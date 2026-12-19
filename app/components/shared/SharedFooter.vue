@@ -3,7 +3,7 @@ import { DEVELOPMENT_START_FROM_YEAR, SHORT_TITLE } from '~/constants/app'
 import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources'
 import { getYearsRangeTextWithCurrent } from '~/utils/time'
 import { ROOT_PATH } from '~/constants/routes'
-import { FOOTER_NAVIGATION_LINKS } from '~/constants/footer'
+import { FOOTER_PAGES_LIST } from '~/constants/pages'
 import { POISKKINO_OPEN_API_LINK } from '~/constants/links'
 
 const route = useRoute()
@@ -41,12 +41,13 @@ const dataSources = Object.values(MOVIES_PATH_SOURCES)
 
           <nav>
             <ul class="flex flex-col gap-3">
-              <li v-for="link in FOOTER_NAVIGATION_LINKS" :key="link.path">
+              <li v-for="link in FOOTER_PAGES_LIST" :key="link.id">
                 <NuxtLink
                   :to="link.path"
+                  active-class="pointer-events-none text-cyan-300!"
                   class="text-sm text-gray-400 transition-colors hover:text-cyan-300"
                 >
-                  {{ link.label }}
+                  {{ link.name }}
                 </NuxtLink>
               </li>
             </ul>

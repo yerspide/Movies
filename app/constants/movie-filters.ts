@@ -1,3 +1,4 @@
+import type { MovieSearchResultsDto } from '~/types/poiskkino'
 import { MovieType, SortField } from '~/types/poiskkino'
 import type { SelectItem } from '~/types/select'
 
@@ -70,3 +71,10 @@ export const SORT_BY_FILTER: SelectItem<SortField>[] = [
   }
 ]
 
+export const SEARCH_CINEMA_EMPTY_RESULT: MovieSearchResultsDto = {
+  docs: [],
+  total: 0,
+  limit: 20,
+  page: 1,
+  pages: 1
+}

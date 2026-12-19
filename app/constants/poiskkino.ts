@@ -4,7 +4,15 @@ export const MOVIES_PAGE_SIZE = 24
 export const MOVIE_CARD_GENRES_MAX = 2
 export const MOVIE_SEARCH_YEAR_MIN = 1895
 
+/**
+ * Общий поиск по всем фильтрам
+ */
 export const TRIGGER_FILTERS_REQUEST_BY_DELAY = 300
+
+/**
+ * Поиск по инпуту - увеличенная задержка
+ */
+export const TRIGGER_SEARCH_REQUEST_BY_DELAY = 1000
 
 export const DEFAULT_REQUEST_QUERY: RequestQuery = {
   selectFields: [

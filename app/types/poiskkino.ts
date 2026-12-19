@@ -4,6 +4,7 @@ export type RequestQuery = NonNullable<operations['MovieController_findManyByQue
 
 export type MovieDto = components['schemas']['MovieDtoV1_4']
 export type MoviesDto = components['schemas']['MovieCursorDocsResponseDtoV1_5']
+export type MovieSearchDto = components['schemas']['SearchMovieDtoV1_4']
 export type MovieGenresDto = components['schemas']['DictionaryItemDto']
 
 export enum SortField {
