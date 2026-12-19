@@ -44,6 +44,8 @@ function closeMenu() {
 }
 
 watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAULT })
+
+watch(route, () => { menuActive.value = false })
 </script>
 
 <template>

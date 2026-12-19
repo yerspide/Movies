@@ -22,7 +22,6 @@ const { form, v$, mode, isAuthMode, isSomeFieldFilled, hasError, isRegMode, clea
 const {
   linkText,
   authText,
-  introText,
   submitText,
   switchPrompt
 } = useAuthAuthorizationText(isRegMode)
@@ -58,11 +57,9 @@ if (props.canCheckFilling) {
           </h2>
         </SharedVisualTransitionFade>
 
-        <SharedVisualTransitionFade mode="out-in">
-          <p :key="introText" class="text-sm leading-6 text-gray-400">
-            {{ introText }}
-          </p>
-        </SharedVisualTransitionFade>
+        <p class="text-sm leading-6 text-gray-400">
+          Войдите в аккаунт чтобы открыть все возможности
+        </p>
       </div>
 
       <form class="flex w-full flex-col" @submit.prevent="submitForm">

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useCanonicalLink } from '~/composables/shared/canonical-link'
 import { useSharedAllMeta } from '~/composables/shared/all-meta'
+import { useCanonicalLink } from '~/composables/shared/canonical-link'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
-import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '~/constants/app'
 
 definePageMeta({
   layout: 'main'
@@ -16,7 +16,7 @@ useCanonicalLink()
 </script>
 
 <template>
-  <div class="flex flex-col gap-24 max-md:gap-16">
+  <div class="flex flex-col gap-24 max-md:gap-16 pb-10">
     <section>
       <InfoSectionMain :class="HEADER_PADDING_CLASSES" />
     </section>

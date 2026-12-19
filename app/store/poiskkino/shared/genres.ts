@@ -9,6 +9,10 @@ export const usePoiskKinoSharedGenresStore = defineStore('PoiskKinoSharedGenres'
 
 
   async function getMovieGenres() {
+    if (genresList.value.length) {
+      return genresList.value
+    }
+
     try {
       isLoading.value = true
       isLoadingError.value = false

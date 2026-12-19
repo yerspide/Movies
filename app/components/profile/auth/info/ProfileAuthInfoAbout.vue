@@ -47,7 +47,7 @@ defineProps<Props>()
         </template>
 
         <template #default>
-          <p v-if="about" class="whitespace-pre-line wrap-break-word text-gray-300">
+          <p v-if="about" class="whitespace-pre-line word-break text-gray-300">
             {{ about }}
           </p>
 

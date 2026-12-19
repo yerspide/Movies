@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Profile } from '~~/shared/types/user'
 import { useAuthProfileGetters } from '~/composables/auth/profile/getters'
-import { PROFILE_SETTINGS_PATH, MOVIES_PATH, SERIALS_PATH } from '~/constants/routes'
+import { MOVIES_PATH, PROFILE_SETTINGS_PATH, SERIALS_PATH } from '~/constants/routes'
+import type { Profile } from '~~/shared/types/user'
 
 interface Props {
   profile: Profile | null
@@ -60,7 +60,7 @@ const { userFullname, avatarAlt, dateOfCreateOptions } = useAuthProfileGetters(c
               />
             </template>
 
-            <h1 class="wrap-break-word text-4xl font-bold tracking-tight text-white max-lg:text-3xl max-sm:text-2xl">
+            <h1 class="word-break text-4xl font-bold tracking-tight text-white max-lg:text-3xl max-sm:text-2xl">
               {{ userFullname }}
             </h1>
           </SharedSkeleton>
