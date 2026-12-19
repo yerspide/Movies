@@ -4,10 +4,10 @@
 
 Находите фильмы и сериалы для своего следующего вечера.
 
-[Фильмы](./app/pages/movies/index.vue) ·
-[Сериалы](./app/pages/serials/index.vue) ·
-[Поиск](./app/pages/cinema/search.vue) ·
-[Профили](./app/pages/profile/index.vue)
+[Фильмы](https://movies-6szp.vercel.app/movies) ·
+[Сериалы](https://movies-6szp.vercel.app/serials) ·
+[Поиск](https://movies-6szp.vercel.app/cinema/search.vue) ·
+[Профили](https://movies-6szp.vercel.app/profile)
 
 ![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt.js&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-42B883?logo=vue.js&logoColor=white)
