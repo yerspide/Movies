@@ -1,14 +1,17 @@
-import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '~/constants/app'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '~/constants/app'
 
 export function useOgMeta({ title, description }: { title?: string, description?: string } = {}) {
+  const { public: { baseUrl } } = useRuntimeConfig()
+
   useSeoMeta({
     ogTitle: title ?? DEFAULT_TITLE,
     ogDescription: description ?? DEFAULT_DESCRIPTION,
     ogLocale: 'ru_RU',
+    ogUrl: baseUrl,
+    ogImage: `${baseUrl}/images/meta-image.png`,
     ogType: 'website',
-    ogImage: '/image/meta-image.png',
-    ogImageWidth: 300,
-    ogImageHeight: 80,
-    ogImageAlt: "Все о фильмах - логотип",
+    ogImageWidth: 600,
+    ogImageHeight: 300,
+    ogImageAlt: 'Movies — находим фильмы и сериалы для вашего следующего вечера'
   })
 }

@@ -5,10 +5,13 @@ import { FILE_PATH as SUPABASE_FILE_TYPES_PATH } from './script/constants/supaba
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-19',
+
   devtools: { enabled: false },
+
   experimental: {
     payloadExtraction: true
   },
+
   app: {
     rootId: 'movies-app',
     head: {
@@ -37,15 +40,22 @@ export default defineNuxtConfig({
       ]
     }
   },
+
   vite: {
     plugins: [tailwindcss()]
   },
+
+  nitro: {
+    preset: 'vercel'
+  },
+
   supabase: {
     useSsrCookies: true,
     redirect: false,
     timezone: 'browser',
     types: `./${SUPABASE_FILE_TYPES_PATH}`,
   },
+
   image: {
     inject: true,
     presets: {
@@ -56,6 +66,7 @@ export default defineNuxtConfig({
         }
       }
     },
+
     screens: {
       sm: MAX_SM + 1,
       md: MAX_MD + 1,
@@ -63,6 +74,7 @@ export default defineNuxtConfig({
       xl: MAX_XL + 1
     }
   },
+
   icon: {
     clientBundle: {
       scan: true
@@ -74,8 +86,10 @@ export default defineNuxtConfig({
       }
     ]
   },
+
   runtimeConfig: {
     public: {
+      baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
       poiskkinoBaseUrl: process.env.NUXT_PUBLIC_POISKKINO_BASE_URL,
       poiskkinoApiToken: process.env.NUXT_PUBLIC_POISKKINO_API_TOKEN,
       supabase: {
@@ -85,6 +99,7 @@ export default defineNuxtConfig({
     },
     supabaseSecretKey: process.env.NUXT_SUPABASE_SECRET_KEY
   },
+
   css: [
     '~/assets/css/core.css',
     '~/assets/css/animations.css',
@@ -94,6 +109,7 @@ export default defineNuxtConfig({
     '~/assets/css/floating-vue.css',
     'floating-vue/dist/style.css'
   ],
+
   modules: [
     '@pinia/nuxt',
     '@nuxt/eslint',
