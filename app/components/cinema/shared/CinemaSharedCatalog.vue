@@ -13,7 +13,6 @@ import { CINEMA_SEARCH_PATH } from '~/constants/routes'
 interface Props {
   defaultContentType: MovieType
   eyebrow: string
-  searchTargetText: string
   heading: string
   description: string
   catalogName: string

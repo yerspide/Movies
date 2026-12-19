@@ -29,19 +29,31 @@ const form = ref<ProfileUpdateOptions>({
 const { getRuleByKeys } = useAuthFormRules()
 const formRules = getRuleByKeys(['firstName', 'lastName', 'about'])
 
-
 const file = ref<File>()
 
-const isSaveActionDisabled = computed(() => {
+const hasFormChanges = computed(() => {
   if (!props.profile) {
     return false
   }
 
-  const formKeys = Object.keys(form.value) as Array<keyof ProfileUpdateOptions>
-  // Разрешаем сохранение в случае загруженного файла или изменение одного из полей формы
-  return !!file.value || formKeys.every((key) => props.profile![key] === form.value[key])
+  const fields: Array<keyof Pick<ProfileUpdateOptions, 'firstName' | 'lastName' | 'about'>> = [
+    'firstName',
+    'lastName',
+    'about'
+  ]
+
+  return fields.some((field) => {
+    const profileValue = field === 'about'
+      ? props.profile?.about ?? ''
+      : props.profile?.[field]
+
+    return profileValue !== form.value[field]
+  })
 })
 
+const isSaveActionEnabled = computed(() => {
+  return !!props.profile && (!!file.value || hasFormChanges.value)
+})
 
 const v$ = useVuelidate(formRules, form)
 
@@ -170,10 +182,10 @@ whenever(() => props.profile, (actualData) => {
             <SharedButton
               type="submit"
               theme="blue"
-              :disabled="isSaveActionDisabled"
+              :disabled="!isSaveActionEnabled"
               class="rounded-xl p-3 justify-center font-semibold"
             >
-              {{ isSaveActionDisabled ? 'Изменений нет' : 'Сохранить изменения' }}
+              {{ isSaveActionEnabled ? 'Сохранить изменения' : 'Изменений нет' }}
             </SharedButton>
           </SharedSkeleton>
         </div>
