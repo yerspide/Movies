@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { VueClassType } from '~/types'
 
-type Theme = 'red' | 'link' | 'blue' | 'cyan' | 'gray' | 'menu' | 'icon'
+type Theme = 'red' | 'link' | 'blue' | 'cyan' | 'gray' | 'menu' | 'menu-danger' | 'icon'
 
 interface Props {
   theme: Theme
@@ -18,7 +18,8 @@ const themeList = computed<Record<Theme, string>>(() => ({
   blue: 'bg-blue-600 hover:bg-blue-700 text-white',
   cyan: 'bg-cyan-300 text-gray-950 hover:bg-cyan-200',
   gray: 'bg-gray-600 hover:bg-gray-700',
-  menu: 'bg-gray-600 hover:bg-gray-700 text-white',
+  menu: 'bg-transparent text-gray-200 hover:bg-white/7 hover:text-white',
+  'menu-danger': 'bg-transparent text-red-300 hover:bg-red-400/10 hover:text-red-200',
   icon: 'bg-transparent hover:bg-gray-500 text-white'
 }))
 </script>

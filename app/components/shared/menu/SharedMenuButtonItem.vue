@@ -6,9 +6,17 @@ interface Props {
   text: string
   buttonDisabled?: boolean
   customIconName?: string
+  variant?: 'default' | 'danger'
 }
 
-defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  to: undefined,
+  customIconName: undefined,
+  buttonDisabled: false,
+  variant: 'default'
+})
+
+const theme = computed(() => props.variant === 'danger' ? 'menu-danger' : 'menu')
 </script>
 
 <template>
@@ -16,16 +24,16 @@ defineProps<Props>()
     v-if="to"
     :to="to"
     class="w-full"
-    active-class="pointer-events-none"
+     active-class="pointer-events-none"
   >
     <template #default="{ isActive }">
       <SharedButton
-        theme="menu"
-        tabindex="-1"
+        :theme="theme"
         :disabled="isActive"
         :custom-icon-name="customIconName"
-        class="rounded-sm p-2 w-full"
-        icon-class="text-xl"
+        :class="isActive ? 'bg-white/8 text-white' : ''"
+        class="w-full justify-start rounded-xl px-3 py-2.5 text-sm font-medium"
+        icon-class="size-5 shrink-0"
       >
         {{ text }}
       </SharedButton>
@@ -34,11 +42,11 @@ defineProps<Props>()
 
   <SharedButton
     v-else
-    theme="menu"
+    :theme="theme"
     :disabled="buttonDisabled"
     :custom-icon-name="customIconName"
-    class="rounded-sm p-2 w-full"
-    icon-class="text-xl"
+    class="w-full justify-start rounded-xl px-3 py-2.5 text-sm font-medium"
+    icon-class="size-5 shrink-0"
   >
     {{ text }}
   </SharedButton>
