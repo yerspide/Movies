@@ -29,6 +29,7 @@ function onSignOut() {
     :hide-triggers="['click', 'hover']"
     :popper-triggers="['hover']"
     placement="bottom-end"
+    strategy="fixed"
   >
     <button class="block cursor-pointer" type="button">
       <ProfileSharedAvatar

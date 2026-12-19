@@ -36,6 +36,7 @@ function onSelect(value: T, hideCallback: () => void) {
     placement="bottom"
     :delay="{ hide: 100, show: 0 }"
     :disabled="isPopperDisabled"
+    strategy="fixed"
   >
     <template #default>
       <slot name="button">
