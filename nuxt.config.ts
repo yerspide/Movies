@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from './app/constants/app'
 import { MAX_LG, MAX_MD, MAX_SM, MAX_XL } from './app/constants/screens'
 import { FILE_PATH as SUPABASE_FILE_TYPES_PATH } from './script/constants/supabase'
+import packageJson from './package.json'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-19',
@@ -89,6 +90,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
+      appVersion: packageJson.version,
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
       poiskkinoBaseUrl: process.env.NUXT_PUBLIC_POISKKINO_BASE_URL,
       poiskkinoApiToken: process.env.NUXT_PUBLIC_POISKKINO_API_TOKEN,

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { DEVELOPMENT_START_FROM_YEAR, SHORT_TITLE } from '~/constants/app'
-import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources'
-import { getYearsRangeTextWithCurrent } from '~/utils/time'
-import { ROOT_PATH } from '~/constants/routes'
-import { FOOTER_PAGES_LIST } from '~/constants/pages'
 import { POISKKINO_OPEN_API_LINK } from '~/constants/links'
+import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources'
+import { FOOTER_PAGES_LIST } from '~/constants/pages'
+import { ROOT_PATH } from '~/constants/routes'
+import { getYearsRangeTextWithCurrent } from '~/utils/time'
+
+const { public: { appVersion } } = useRuntimeConfig()
 
 const route = useRoute()
 
@@ -97,9 +99,13 @@ const dataSources = Object.values(MOVIES_PATH_SOURCES)
           © {{ yearRange }} {{ SHORT_TITLE }}. Все права на оригинальные материалы принадлежат правообладателям.
         </p>
 
-        <p>
-          Сделано для любителей кино
-        </p>
+        <div class="flex flex-col items-end gap-x-4 gap-y-1">
+          <p>Сделано для любителей кино</p>
+
+          <p>
+            Версия: <span class="font-bold text-gray-400">{{ appVersion }}</span>
+          </p>
+        </div>
       </div>
     </div>
   </footer>
