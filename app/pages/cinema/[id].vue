@@ -70,7 +70,7 @@ useSharedPageIndexing('index, follow')
       class="pointer-events-none absolute -left-52 top-1/2 -z-10"
     />
 
-    <div class="container py-3 max-lg:py-10">
+    <div class="container py-10">
       <NuxtImg
         v-if="!loading && backdropUrl"
         :src="backdropUrl"

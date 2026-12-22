@@ -70,6 +70,12 @@ async function loadNext() {
   }
 }
 
+const searchInputRef = ref<HTMLInputElement>()
+
+function onBlurInput() {
+  searchInputRef.value?.blur()
+}
+
 function detailPageRoute(movie: MovieSearchDto) {
   return movie.isSeries ? SERIALS_PATH : MOVIES_PATH
 }
@@ -102,15 +108,18 @@ function detailPageRoute(movie: MovieSearchDto) {
 
         <div class="grid grid-cols-[1fr_64px] max-w-2xl gap-2">
           <CinemaSharedUiInput
+            ref="searchInputRef"
             v-model="searchStr"
             placeholder="Например, Интерстеллар"
             class="w-full max-w-2xl"
+            @keyup.enter="onBlurInput"
           />
 
           <SharedVisualTransitionFade>
             <SharedButton
               v-if="searchStr"
               theme="link"
+              type="button"
               class="text-sm"
               @click="searchStr = ''"
             >

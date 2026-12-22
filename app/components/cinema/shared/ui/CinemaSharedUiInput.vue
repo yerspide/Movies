@@ -2,10 +2,21 @@
 const model = defineModel<string>({
   required: true
 })
+
+const inputRef = ref<HTMLInputElement>()
+
+function blur() {
+  inputRef.value?.blur()
+}
+
+defineExpose({
+  blur
+})
 </script>
 
 <template>
   <input
+    ref="inputRef"
     v-model="model"
     type="text"
     class="
