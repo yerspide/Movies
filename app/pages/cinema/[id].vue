@@ -104,15 +104,27 @@ useSharedPageIndexing('index, follow')
     </div>
 
     <template v-if="!loading">
-      <section v-if="ratingList.length" class="container py-10 flex flex-col gap-6">
+      <section
+        v-if="ratingList.length"
+        v-animate
+        class="container py-10 flex flex-col gap-6"
+      >
         <CinemaSharedRatings :rating-list />
       </section>
 
-      <section v-if="actors?.length" class="container py-10">
+      <section
+        v-if="actors?.length"
+        v-animate
+        class="container py-10"
+      >
         <CinemaSharedActors :actors />
       </section>
 
-      <section v-if="facts.length " class="container pt-10">
+      <section
+        v-if="facts.length"
+        v-animate
+        class="container pt-10"
+      >
         <CinemaSharedFacts v-if="facts.length" :facts />
       </section>
     </template>

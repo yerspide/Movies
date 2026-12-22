@@ -21,8 +21,9 @@ defineProps<Props>()
 
   <div class="grid gap-3 grid-cols-3 max-lg:grid-cols-2 max-md:grid-cols-1">
     <CinemaSharedRatingsCard
-      v-for="item in ratingList"
+      v-for="(item, idx) in ratingList"
       :key="item.id"
+      v-animate="{ duration: 2500, delay: 500 * (idx + 1) }"
       class="rounded-2xl"
       :item
     />

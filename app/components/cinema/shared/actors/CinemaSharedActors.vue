@@ -24,6 +24,7 @@ defineProps<Props>()
       <CinemaSharedActorsPersonCard
         v-for="person in actors"
         :key="person.id"
+        v-animate="{ duration: 2000 }"
         :actor="person"
         class="rounded-2xl"
       />
