@@ -10,7 +10,7 @@ export function useOgMeta({ title, description }: { title?: string, description?
     ogTitle: title ?? DEFAULT_TITLE,
     ogDescription: description ?? DEFAULT_DESCRIPTION,
     ogLocale: 'ru_RU',
-    ogUrl: `${baseUrl}/${route.fullPath}`,
+    ogUrl: `${baseUrl}${route.fullPath}`,
     ogImage: `${baseUrl}/images/meta-image.png`,
     ogType: 'website',
     ogImageWidth: 600,

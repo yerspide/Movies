@@ -28,7 +28,7 @@ export function usePoiskKionSharedCinemaMeta(movie: ComputedRef<MovieDto>) {
     ogTitle: title,
     ogDescription: movieDescription,
     ogLocale: 'ru_RU',
-    ogUrl: `${baseUrl}/${route.fullPath}`,
+    ogUrl: `${baseUrl}${route.fullPath}`,
     ogSiteName: SHORT_TITLE,
     ogType: 'video.movie',
     ...imageMeta.value
