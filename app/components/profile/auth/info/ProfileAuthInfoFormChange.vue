@@ -91,7 +91,7 @@ whenever(() => props.profile, (actualData) => {
               width="208"
               height="208"
               avatar-sizes="208px"
-              icon-class-size="text-8xl"
+              icon-class="text-8xl"
               size-class="size-52"
               :loading="showLoading"
               rounded-class="rounded-2xl"

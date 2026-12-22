@@ -39,7 +39,7 @@ function onSignOut() {
         height="40"
         avatar-sizes="40px"
         size-class="size-10"
-        icon-class-size="text-xl"
+        icon-class="text-xl"
         :loading
         rounded-class="rounded-full"
       />

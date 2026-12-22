@@ -1,5 +1,7 @@
 import type { VueClassType } from "."
 
+export type SourcesType = 'kinopoisk' | 'TMDb' | 'IMDb'
+
 export interface MoviesSourceInfo {
   id: number
   shortName?: string
@@ -35,4 +37,11 @@ export interface DemoMovieMainInfo {
   }
   genre: string[]
   rating: MovieRating[]
+}
+
+export interface MovieRatingItem {
+  id: number
+  label: string
+  rating?: number | null
+  votes?: number | string | null
 }

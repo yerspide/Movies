@@ -2,13 +2,13 @@
 import { MOVIE_CARD_GENRES_MAX } from '~/constants/poiskkino'
 import type { MovieDto, MovieSearchDto } from '~/types/poiskkino'
 import { getMovieName } from '~/utils/movie'
+import { CINEMA_PATH } from '~/constants/routes'
 
 type CommonMovieDto = (MovieDto | MovieSearchDto) & { id: number }
 
 interface Props {
   movie?: CommonMovieDto
   loading?: boolean
-  detailRoute?: string
 }
 
 const props = defineProps<Props>()
@@ -30,8 +30,8 @@ const posterUrl = computed(() => props.movie?.poster?.url || props.movie?.poster
       </div>
     </template>
 
-    <NuxtLink
-      :to="movie?.id ? `${detailRoute}/${movie?.id}` : detailRoute"
+    <SharedLink
+      :to="movie?.id ? `${CINEMA_PATH}/${movie?.id}` : undefined"
       class="
         group overflow-hidden rounded-2xl border border-white/10
         bg-gray-900/80 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/40
@@ -106,6 +106,6 @@ const posterUrl = computed(() => props.movie?.poster?.url || props.movie?.poster
           </div>
         </div>
       </div>
-    </NuxtLink>
+    </SharedLink>
   </SharedSkeleton>
 </template>

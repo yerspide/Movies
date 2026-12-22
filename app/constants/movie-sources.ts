@@ -1,6 +1,6 @@
-import type { MoviesSourceInfo } from '~/types/movie.d'
+import type { MoviesSourceInfo, SourcesType } from '~/types/movie.d'
 
-export const MOVIES_PATH_SOURCES: Record<string, MoviesSourceInfo> = {
+export const MOVIES_PATH_SOURCES: Record<SourcesType, MoviesSourceInfo> = {
   kinopoisk: {
     id: 0,
     name: 'Кинопоиск',

@@ -30,3 +30,5 @@ export const DEFAULT_REQUEST_QUERY: RequestQuery = {
   limit: MOVIES_PAGE_SIZE,
   sortType: ['-1']
 }
+
+export const MOVIE_ACTOR_TYPES = ['actor', 'actress']

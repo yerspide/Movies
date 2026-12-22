@@ -1,4 +1,4 @@
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '~/constants/app'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SHORT_TITLE } from '~/constants/app'
 
 export function useOgMeta({ title, description }: { title?: string, description?: string } = {}) {
   const { public: { baseUrl } } = useRuntimeConfig()
@@ -6,6 +6,7 @@ export function useOgMeta({ title, description }: { title?: string, description?
   const route = useRoute()
 
   useSeoMeta({
+    ogSiteName: SHORT_TITLE,
     ogTitle: title ?? DEFAULT_TITLE,
     ogDescription: description ?? DEFAULT_DESCRIPTION,
     ogLocale: 'ru_RU',

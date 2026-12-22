@@ -34,7 +34,7 @@ const { userFullname, avatarAlt, dateOfCreateOptions } = useAuthProfileGetters(c
             width="220"
             height="220"
             avatar-sizes="220px"
-            icon-class-size="text-7xl"
+            icon-class="text-7xl"
             size-class="size-52 max-sm:size-40"
             :loading
             rounded-class="rounded-2xl"

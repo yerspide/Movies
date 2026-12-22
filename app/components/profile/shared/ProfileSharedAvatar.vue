@@ -15,7 +15,9 @@ interface Props {
   editButtonClass?: VueClassType
   sizeClass?: VueClassType
   roundedClass?: VueClassType
-  iconClassSize?: VueClassType
+  iconClass?: VueClassType
+  imageClass?: VueClassType
+  hideOutline?: boolean
 }
 
 const props = defineProps<Props>()
@@ -96,8 +98,8 @@ onMounted(syncImageStateFromElement)
     <template #default>
       <div
         ref="avatarContainer"
-        class="shrink-0 relative overflow-hidden bg-gray-900 outline outline-gray-400"
-        :class="avatarClasses"
+        class="shrink-0 relative overflow-hidden bg-gray-900"
+        :class="[avatarClasses, { 'outline outline-gray-400': !hideOutline }]"
       >
         <NuxtImg
           v-if="imageSource"
@@ -109,7 +111,8 @@ onMounted(syncImageStateFromElement)
           :alt
           :sizes="avatarSizes"
           preset="q80"
-          class="h-full mx-auto object-cover"
+          class="size-full mx-auto object-cover"
+          :class="imageClass"
           @load="onImageLoaded"
           @error="onImageLoadedError"
         />
@@ -124,7 +127,7 @@ onMounted(syncImageStateFromElement)
         <LazyIcon
           v-if="!imageSource || isImageError"
           name="custom:user"
-          :class="iconClassSize"
+          :class="iconClass"
           class="absolute top-1/2 left-1/2 -translate-1/2"
         />
 
