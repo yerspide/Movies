@@ -5,6 +5,7 @@ export const ERROR_MESSAGES: Record<ErrorStatusMessage, string> = {
   email_exists: 'Почта уже используется другим пользователем',
   weak_password: 'Пароль не проходит настройки сложности',
   over_request_rate_limit: 'Слишком много обращений, повторите попытку позже',
-  email_address_invalid: 'Не корректный адресс почты',
+  email_address_invalid: 'Не корректный адрес почты',
+  invalid_credentials: 'Неверный логин или пароль'
 }
 

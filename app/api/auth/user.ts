@@ -5,6 +5,10 @@ export function authUserSignUpApi(body: UserBaseInfo) {
   return $fetch('/api/auth/sign-up', { method: 'POST', body })
 }
 
+export function authUserSignInApi(body: UserSignInfo) {
+  return $fetch('/api/auth/sign-in', { method: 'POST', body })
+}
+
 export function getAuthUserMeApi(headers: FetchOptions['headers']) {
   return $fetch<{ user: UserMainInfo | null }>('/api/auth/me', { method: 'GET', headers })
 }

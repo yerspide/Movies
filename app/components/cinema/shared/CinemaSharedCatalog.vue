@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { getMoviesListPageable } from '~/api/poiskkino'
+import { getMoviesListPageableApi } from '~/api/poiskkino'
 import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
 import { usePoiskKinoSharedFilterGenresOptions } from '~/composables/poiskkino/shared/filter/genres-options'
 import { usePoiskKinoMoviePageable } from '~/composables/poiskkino/shared/movie-pageable'
 import { usePoiskkinoSharedQuery } from '~/composables/poiskkino/shared/query'
-import { usePoiskKinoSharedGenresStore } from '~/store/poiskkino/shared/genres'
-import type { MovieType, MoviesDto } from '~/types/poiskkino'
 import { TRIGGER_FILTERS_REQUEST_BY_DELAY } from '~/constants/poiskkino'
 import { CINEMA_SEARCH_PATH } from '~/constants/routes'
+import { usePoiskKinoSharedGenresStore } from '~/store/poiskkino/shared/genres'
+import type { MovieType, MoviesDto } from '~/types/poiskkino'
 
 interface Props {
   defaultContentType: MovieType
@@ -48,7 +48,7 @@ const requestQueryDebounced = refDebounced(requestQuery, TRIGGER_FILTERS_REQUEST
 
 const { data: moviesData, error: moviesError, pending: isMoviesLoading } = await usePoiskkinoFetch<MoviesDto>(
   `poiskkino-${props.defaultContentType}`,
-    () => getMoviesListPageable(requestQuery.value),
+    () => getMoviesListPageableApi(requestQuery.value),
   {
     watch: [requestQueryDebounced],
     lazy: true

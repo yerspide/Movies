@@ -4,6 +4,7 @@ export type ErrorStatusMessage =
   | 'weak_password'
   | 'over_request_rate_limit'
   | 'email_address_invalid'
+  | 'invalid_credentials'
 
 export interface FetchResponseError {
   statusCode: number

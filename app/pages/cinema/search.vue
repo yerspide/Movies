@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { searchMoviesByName } from '~/api/poiskkino'
+import { searchMoviesByNameApi } from '~/api/poiskkino'
+import { useAuthProfileFavoriteMovie } from '~/composables/auth/profile/favorite-movie'
 import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
+import { usePoiskKinoSharedFilterQuerySearch } from '~/composables/poiskkino/shared/filter/query-search'
 import { useSharedAllMeta } from '~/composables/shared/all-meta'
 import { DEFAULT_CINEMA_SEARCH_DESCRIPTION, DEFAULT_CINEMA_SEARCH_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { SEARCH_CINEMA_EMPTY_RESULT } from '~/constants/movie-filters'
 import type { MovieSearchDto } from '~/types/poiskkino'
-import { usePoiskKinoSharedFilterQuerySearch } from '~/composables/poiskkino/shared/filter/query-search'
-import { useAuthProfileFavoriteMovie } from '~/composables/auth/profile/favorite-movie'
 
 definePageMeta({
   layout: 'main'
@@ -17,7 +17,7 @@ const { searchStr, searchStrDebounced } = usePoiskKinoSharedFilterQuerySearch()
 
 const { data: searchResults, error: searchError, pending: isSearchLoading } = await usePoiskkinoFetch(
   'cinema-search',
-  () => searchStr.value ? searchMoviesByName(searchStr.value) : SEARCH_CINEMA_EMPTY_RESULT,
+  () => searchStr.value ? searchMoviesByNameApi(searchStr.value) : SEARCH_CINEMA_EMPTY_RESULT,
   {
     watch: [searchStrDebounced],
     lazy: true
@@ -49,7 +49,7 @@ async function loadNext() {
 
   try {
     const queryAtRequest = searchStr.value
-    const response = await searchMoviesByName(queryAtRequest, currentPage.value + 1)
+    const response = await searchMoviesByNameApi(queryAtRequest, currentPage.value + 1)
 
     if (!response.data) {
       return

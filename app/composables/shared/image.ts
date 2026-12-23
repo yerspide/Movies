@@ -1,12 +1,12 @@
-import { authUploadImage } from "~/api/auth/image"
+import { IMAGE_ALLOWED_TYPES } from '#shared/constants/image'
+import { Numbers } from '#shared/types/enum'
+import { authUploadImageApi } from "~/api/auth/image"
 import { useSharedNotification } from "~/composables/shared/notification"
+import { PictureValidateErrors } from '~/types/errors'
 import type { ImageFormData, ImageSource } from '~/types/image'
 import { getFormData } from "~/utils/form-data"
-import { validate as validateImage } from "~/utils/validate/image"
-import { Numbers } from '#shared/types/enum'
 import { getBytesToMegabytes } from "~/utils/size"
-import { PictureValidateErrors } from '~/types/errors'
-import { IMAGE_ALLOWED_TYPES } from '#shared/constants/image'
+import { validate as validateImage } from "~/utils/validate/image"
 
 export function useSharedImage() {
   const { showErrorNotification } = useSharedNotification()
@@ -63,7 +63,7 @@ export function useSharedImage() {
   function uploadImage(data: ImageFormData) {
     const formData = getFormData(data)
 
-    return authUploadImage(formData)
+    return authUploadImageApi(formData)
   }
 
   function onImageLoaded() {

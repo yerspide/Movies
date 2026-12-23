@@ -1,5 +1,5 @@
 import type { AuthUserToken, UserMainInfo } from '#shared/types/user'
-import { authUserSignUpApi } from '~/api/auth/user'
+import { authUserSignUpApi, authUserSignInApi } from '~/api/auth/user'
 import { USER_STATE_KEY } from '~/constants/state'
 
 type StateType = UserMainInfo | null | undefined
@@ -22,7 +22,7 @@ export function useAuthUser() {
   }
 
   function signIn({ email, password }: UserSignInfo) {
-    return supabase.auth.signInWithPassword({ email, password })
+    return authUserSignInApi({ email, password })
   }
 
   async function signOut() {

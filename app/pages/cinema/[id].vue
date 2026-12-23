@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { getMovieById } from '~/api/poiskkino'
+import { getMovieByIdApi } from '~/api/poiskkino'
+import { useAuthProfileFavoriteMovie } from '~/composables/auth/profile/favorite-movie'
+import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
+import { usePoiskkinoSharedCinemaGetters } from '~/composables/poiskkino/shared/cinema/getters'
+import { usePoiskKionSharedCinemaMeta } from '~/composables/poiskkino/shared/cinema/meta'
+import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { MOVIES_PATH } from '~/constants/routes'
-import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
 import type { MovieDto } from '~/types/poiskkino'
-import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
-import { usePoiskKionSharedCinemaMeta } from '~/composables/poiskkino/shared/cinema/meta'
-import { usePoiskkinoSharedCinemaGetters } from '~/composables/poiskkino/shared/cinema/getters'
-import { useAuthProfileFavoriteMovie } from '~/composables/auth/profile/favorite-movie'
 
 definePageMeta({
   layout: 'main'
@@ -26,7 +26,7 @@ const {
   pending: loading
 } = await usePoiskkinoFetch<MovieDto>(
   `poiskkino-movie-${movieId.value}`,
-  () => getMovieById(movieId.value),
+  () => getMovieByIdApi(movieId.value),
   {
     lazy: true
   }

@@ -1,13 +1,13 @@
 import { MOVIES_PAGE_SIZE } from '~/constants/poiskkino'
 import type { RequestQuery } from "~/types/poiskkino"
 
-export function getMoviesListPageable(query: RequestQuery) {
+export function getMoviesListPageableApi(query: RequestQuery) {
   return useNuxtApp().$kinoFetch.GET('/v1.5/movie', {
     params: { query }
   })
 }
 
-export function getMovieById(id: number) {
+export function getMovieByIdApi(id: number) {
   return useNuxtApp().$kinoFetch.GET('/v1.5/movie/{id}', {
     params: {
       path: { id }
@@ -15,7 +15,7 @@ export function getMovieById(id: number) {
   })
 }
 
-export function getGenres() {
+export function getGenresApi() {
   return useNuxtApp().$kinoFetch.GET('/v1.5/dictionary/{type}', {
     params: {
       path: { type: 'genres' }
@@ -23,7 +23,7 @@ export function getGenres() {
   })
 }
 
-export function searchMoviesByName(query: string, page = 1, limit = MOVIES_PAGE_SIZE) {
+export function searchMoviesByNameApi(query: string, page = 1, limit = MOVIES_PAGE_SIZE) {
   return useNuxtApp().$kinoFetch.GET('/v1.5/movie/search', {
     params: {
       query: {
@@ -35,7 +35,7 @@ export function searchMoviesByName(query: string, page = 1, limit = MOVIES_PAGE_
   })
 }
 
-export function getMoviesById(ids: number[]) {
+export function getMoviesByIdApi(ids: number[]) {
   return useNuxtApp().$kinoFetch.GET('/v1.5/movie', {
     params: {
       query: {

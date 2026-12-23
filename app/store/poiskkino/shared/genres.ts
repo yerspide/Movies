@@ -1,5 +1,5 @@
 import { defineStore } from "pinia"
-import { getGenres } from '~/api/poiskkino'
+import { getGenresApi } from '~/api/poiskkino'
 import type { MovieGenresDto } from "~/types/poiskkino"
 
 export const usePoiskKinoSharedGenresStore = defineStore('PoiskKinoSharedGenres', () => {
@@ -17,7 +17,7 @@ export const usePoiskKinoSharedGenresStore = defineStore('PoiskKinoSharedGenres'
       isLoading.value = true
       isLoadingError.value = false
 
-      const request = await getGenres()
+      const request = await getGenresApi()
 
       genresList.value = request.data?.items ?? []
 

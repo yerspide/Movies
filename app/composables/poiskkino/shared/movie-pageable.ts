@@ -1,4 +1,4 @@
-import { getMoviesListPageable } from '~/api/poiskkino'
+import { getMoviesListPageableApi } from '~/api/poiskkino'
 import type { MoviesDto } from '~/types/poiskkino'
 
 export function usePoiskKinoMoviePageable(
@@ -42,7 +42,7 @@ export function usePoiskKinoMoviePageable(
     try {
       const queryAtRequest = requestQuery.value
       const querySignature = JSON.stringify(queryAtRequest)
-      const response = await getMoviesListPageable({
+      const response = await getMoviesListPageableApi({
         ...queryAtRequest,
         next: nextCursor.value
       })

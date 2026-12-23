@@ -1,6 +1,6 @@
 import type { ProfileUpdateOptions } from '#shared/types/user'
 import { defineStore } from "pinia"
-import { setFavoriteMoviesByIds } from '~/api/auth/movie'
+import { setFavoriteMoviesByIdsApi } from '~/api/auth/movie'
 import { updateAuthProfileApi } from '~/api/auth/user'
 import { useAuthProfileStore } from '~/composables/auth/profile/store'
 import { useAuthUser } from "~/composables/auth/user"
@@ -72,7 +72,7 @@ export const useAuthCurrentUserProfileStore = defineStore('AuthCurrentUserProfil
   ) {
     onRequest(
       async () => {
-        await setFavoriteMoviesByIds(ids)
+        await setFavoriteMoviesByIdsApi(ids)
 
         // Не перезапрашиваем данные, применяем новые изменения сразу
         profile.value!.favoriteMovieIds = ids

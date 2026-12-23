@@ -1,5 +1,5 @@
 import { defineStore } from "pinia"
-import { getMoviesById } from "~/api/poiskkino"
+import { getMoviesByIdApi } from "~/api/poiskkino"
 import type { MovieDto } from "~/types/poiskkino"
 import { isObjectEqual } from "~/utils"
 
@@ -21,7 +21,7 @@ export const useAuthFavoriteMoviesStore = defineStore('AuthFavoriteMovies', () =
       isLoading.value = true
       isLoadingError.value = false
 
-      const request = await getMoviesById(ids)
+      const request = await getMoviesByIdApi(ids)
 
       movies.value = request.data?.docs
 

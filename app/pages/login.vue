@@ -89,7 +89,7 @@ useSharedPageIndexing('noindex, nofollow')
 <template>
   <section
     :class="HEADER_PADDING_CLASSES"
-    class="relative grow overflow-hidden bg-gray-950 text-gray-100"
+    class="w-without-scrollbar relative grow overflow-hidden bg-gray-950 text-gray-100"
   >
     <NuxtImg
       src="/images/avengers-endgame-poster.png"
