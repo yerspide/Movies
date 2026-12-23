@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
 import { useWindowScroll, useWindowSize, watchDebounced } from '@vueuse/core'
-import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'
-import { PAGES_LIST } from '~/constants/pages'
+import { storeToRefs } from 'pinia'
 import { useAuthUser } from '~/composables/auth/user'
-import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
+import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'
+import { MOVIES_PAGES_LIST } from '~/constants/pages'
 import { ROOT_PATH } from '~/constants/routes'
+import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
 
 interface Props {
   canHide?: boolean
@@ -79,7 +79,7 @@ watch(route, () => { menuActive.value = false })
               aria-label="Главная навигация"
               class="rounded-full border border-white/10 bg-white/5 p-1 max-lg:hidden"
             >
-              <SharedHeaderLinks :items="PAGES_LIST" />
+              <SharedHeaderLinks :items="MOVIES_PAGES_LIST" />
             </nav>
           </div>
 
@@ -122,7 +122,7 @@ watch(route, () => { menuActive.value = false })
             class="z-2 hidden flex-col max-lg:flex"
           >
             <nav aria-label="Мобильная навигация">
-              <SharedHeaderLinks :items="PAGES_LIST" />
+              <SharedHeaderLinks :items="MOVIES_PAGES_LIST" />
             </nav>
 
             <LazySharedInput

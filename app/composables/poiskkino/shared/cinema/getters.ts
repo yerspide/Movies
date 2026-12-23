@@ -31,7 +31,7 @@ export function usePoiskkinoSharedCinemaGetters(movie: ComputedRef<MovieDto | nu
 
     return unite(countryNames, ', ')
   })
-
+  // ['464963', '4860668', '6862424']
   const worldPremierDataOptions = computed<DateTextOptions | null>(() => {
     const date = movie.value?.premiere?.world
 

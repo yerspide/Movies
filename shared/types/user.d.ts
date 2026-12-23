@@ -17,6 +17,8 @@ export interface Profile extends Omit<UserBaseInfo, 'password'> {
   uid: string | null
   avatarUrl: string | null
   about: string | null
+  favoriteMovieIds: number[]
+  searchFullName: string
   /*
     Поле которое supabase ставит автоматически
   */

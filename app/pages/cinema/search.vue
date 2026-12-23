@@ -4,18 +4,13 @@ import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
 import { useSharedAllMeta } from '~/composables/shared/all-meta'
 import { DEFAULT_CINEMA_SEARCH_DESCRIPTION, DEFAULT_CINEMA_SEARCH_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
-import { MOVIES_PATH, SERIALS_PATH } from '~/constants/routes'
 import { SEARCH_CINEMA_EMPTY_RESULT } from '~/constants/movie-filters'
 import type { MovieSearchDto } from '~/types/poiskkino'
 import { usePoiskKinoSharedFilterQuerySearch } from '~/composables/poiskkino/shared/filter/query-search'
+import { useAuthProfileFavoriteMovie } from '~/composables/auth/profile/favorite-movie'
 
 definePageMeta({
   layout: 'main'
-})
-
-useSharedAllMeta({
-  title: DEFAULT_CINEMA_SEARCH_TITLE,
-  description: DEFAULT_CINEMA_SEARCH_DESCRIPTION
 })
 
 const { searchStr, searchStrDebounced } = usePoiskKinoSharedFilterQuerySearch()
@@ -70,20 +65,27 @@ async function loadNext() {
   }
 }
 
+const {
+  canSave,
+  favoredMoviesIds,
+  toggleFavorite
+} = useAuthProfileFavoriteMovie()
+
 const searchInputRef = ref<HTMLInputElement>()
 
 function onBlurInput() {
   searchInputRef.value?.blur()
 }
 
-function detailPageRoute(movie: MovieSearchDto) {
-  return movie.isSeries ? SERIALS_PATH : MOVIES_PATH
-}
+useSharedAllMeta({
+  title: DEFAULT_CINEMA_SEARCH_TITLE,
+  description: DEFAULT_CINEMA_SEARCH_DESCRIPTION
+})
 </script>
 
 <template>
   <section
-    class="relative min-h-[70vh] bg-gray-950 text-gray-100"
+    class="w-without-scrollbar relative min-h-[70vh] bg-gray-950 text-gray-100"
     :class="HEADER_PADDING_CLASSES"
   >
     <div class="container py-12 max-sm:py-8">
@@ -206,7 +208,9 @@ function detailPageRoute(movie: MovieSearchDto) {
           v-for="movie in movies"
           :key="movie.id"
           :movie
-          :detail-route="detailPageRoute(movie)"
+          :can-save
+          :is-favored="favoredMoviesIds?.includes(movie.id)"
+          @toggle-favorite="toggleFavorite(movie.id)"
         />
       </div>
 

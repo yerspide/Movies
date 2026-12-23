@@ -7,7 +7,7 @@ useHead({
 </script>
 
 <template>
-  <div class="absolute inset-0 bg-black/50 z-10 flex items-center justify-center">
+  <div class="fixed inset-0 bg-black/50 z-10 flex items-center justify-center">
     <span class="tc-loader" />
   </div>
 </template>

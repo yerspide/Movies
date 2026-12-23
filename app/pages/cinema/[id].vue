@@ -7,6 +7,7 @@ import type { MovieDto } from '~/types/poiskkino'
 import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
 import { usePoiskKionSharedCinemaMeta } from '~/composables/poiskkino/shared/cinema/meta'
 import { usePoiskkinoSharedCinemaGetters } from '~/composables/poiskkino/shared/cinema/getters'
+import { useAuthProfileFavoriteMovie } from '~/composables/auth/profile/favorite-movie'
 
 definePageMeta({
   layout: 'main'
@@ -45,13 +46,19 @@ const {
   backdropUrl
 } = usePoiskkinoSharedCinemaGetters(movieComputed)
 
+const {
+  canSave,
+  favoredMoviesIds,
+  toggleFavorite
+} = useAuthProfileFavoriteMovie()
+
 usePoiskKionSharedCinemaMeta(movieComputed)
 useSharedPageIndexing('index, follow')
 </script>
 
 <template>
   <main
-    class="relative isolate min-h-screen overflow-hidden bg-gray-950 pb-20"
+    class="w-without-scrollbar relative isolate min-h-screen overflow-hidden bg-gray-950 pb-20"
     :class="HEADER_PADDING_CLASSES"
   >
     <SharedVisualSpot
@@ -86,6 +93,9 @@ useSharedPageIndexing('index, follow')
         v-if="loading || movie"
         :movie
         :loading
+        :can-save
+        :is-favored="!loading && favoredMoviesIds.includes(movie.id!)"
+        @toggle-favorite="toggleFavorite(movie.id!)"
       />
 
       <div v-else-if="error" class="container py-24 text-center">

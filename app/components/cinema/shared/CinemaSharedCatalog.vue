@@ -16,10 +16,17 @@ interface Props {
   heading: string
   description: string
   catalogName: string
-  detailRoute: string
+  canSave?: boolean
+  favoredMoviesIds?: number[]
 }
 
 const props = defineProps<Props>()
+
+interface Emits {
+  toggleFavorite: [number]
+}
+
+const emit = defineEmits<Emits>()
 
 const {
   genre,
@@ -176,7 +183,9 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
               v-for="movie in movieCards"
               :key="movie.id"
               :movie
-              :detail-path="props.detailRoute"
+              :can-save
+              :is-favored="favoredMoviesIds?.includes(movie.id)"
+              @toggle-favorite="emit('toggleFavorite', movie.id)"
             />
           </div>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { VueClassType } from '~/types'
 
-type Theme = 'red' | 'link' | 'blue' | 'cyan' | 'gray' | 'menu' | 'menu-danger' | 'icon'
+type Theme = 'red' | 'link' | 'blue' | 'cyan' | 'gray' | 'menu' | 'menu-danger' | 'icon' | 'outline'
 
 interface Props {
   theme: Theme
@@ -19,6 +19,7 @@ const themeList = computed<Record<Theme, string>>(() => ({
   cyan: 'bg-cyan-300 text-gray-950 hover:bg-cyan-200',
   gray: 'bg-gray-600 hover:bg-gray-700',
   menu: 'bg-transparent text-gray-200 hover:bg-white/7 hover:text-white',
+  outline: 'bg-gray-900/10 border border-white/10 text-gray-100 hover:bg-gray-900/60',
   'menu-danger': 'bg-transparent text-red-300 hover:bg-red-400/10 hover:text-red-200',
   icon: 'bg-transparent hover:bg-gray-500 text-white'
 }))
@@ -36,7 +37,7 @@ const themeList = computed<Record<Theme, string>>(() => ({
       :class="iconClass"
     />
 
-    <div>
+    <div v-if="$slots.default">
       <slot />
     </div>
   </button>

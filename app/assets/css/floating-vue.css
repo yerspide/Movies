@@ -2,6 +2,16 @@
   background-color: var(--color-gray-500) !important;
 }
 
+.v-popper--theme-tooltip .v-popper__inner {
+  border: 1px solid var(--color-gray-600);
+  background-color: var(--color-gray-900) !important;
+  color: var(--color-gray-100);
+}
+
+.v-popper--theme-tooltip .v-popper__arrow-outer {
+  border-color: var(--color-gray-900) !important;
+}
+
 .v-popper--theme-dropdown .v-popper__inner {
   border: none !important;
 }

@@ -4,18 +4,40 @@ import type { MovieDto, MovieSearchDto } from '~/types/poiskkino'
 import { getMovieName } from '~/utils/movie'
 import { CINEMA_PATH } from '~/constants/routes'
 
-type CommonMovieDto = (MovieDto | MovieSearchDto) & { id: number }
+type CommonMovieDto = (MovieDto | MovieSearchDto)
 
 interface Props {
   movie?: CommonMovieDto
+  canSave?: boolean
+  isFavored?: boolean
   loading?: boolean
 }
 
 const props = defineProps<Props>()
 
+interface Emits {
+  toggleFavorite: []
+}
+
+const emit = defineEmits<Emits>()
+
 const genresTruncated = computed(() => props.movie?.genres?.slice(0, MOVIE_CARD_GENRES_MAX))
 const movieName = computed(() => props.movie && getMovieName(props.movie))
 const posterUrl = computed(() => props.movie?.poster?.url || props.movie?.poster?.previewUrl)
+
+const favoriteOptions = computed(() => {
+  if (props.isFavored) {
+    return {
+      iconName: 'custom:heart',
+      tooltipText: 'Удалить из избранного'
+    }
+  }
+
+  return {
+    iconName: 'custom:heart-outline',
+    tooltipText: 'Добавить в избранное'
+  }
+})
 </script>
 
 <template>
@@ -33,10 +55,29 @@ const posterUrl = computed(() => props.movie?.poster?.url || props.movie?.poster
     <SharedLink
       :to="movie?.id ? `${CINEMA_PATH}/${movie?.id}` : undefined"
       class="
-        group overflow-hidden rounded-2xl border border-white/10
+        relative group overflow-hidden rounded-2xl border border-white/10
         bg-gray-900/80 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/40
       "
     >
+      <VTooltip
+        v-if="canSave"
+        v-animate="{ disableInteraction: true, duration: 200 }"
+        placement="top"
+        class="absolute top-3 left-3 z-3"
+      >
+        <template #popper>
+          {{ favoriteOptions.tooltipText }}
+        </template>
+
+        <SharedButton
+          theme="cyan"
+          :custom-icon-name="favoriteOptions.iconName"
+          :icon-class="{ 'text-red-700': isFavored }"
+          class="p-3 shadow-md rounded-sm text-xl"
+          @click.stop.prevent="emit('toggleFavorite')"
+        />
+      </VTooltip>
+
       <div class="relative aspect-3/4 h-full overflow-hidden bg-gray-800">
         <NuxtImg
           v-if="posterUrl"

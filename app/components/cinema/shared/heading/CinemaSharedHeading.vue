@@ -5,9 +5,17 @@ import { usePoiskkinoSharedCinemaGetters } from '~/composables/poiskkino/shared/
 interface Props {
   movie?: MovieDto | null
   loading?: boolean
+  canSave?: boolean
+  isFavored?: boolean
 }
 
 const props = defineProps<Props>()
+
+interface Emits {
+  toggleFavorite: []
+}
+
+const emit = defineEmits<Emits>()
 
 const {
   movieName,
@@ -17,6 +25,20 @@ const {
   ageRating,
   countries
 } = usePoiskkinoSharedCinemaGetters(computed(() => props.movie))
+
+const favoriteOptions = computed(() => {
+  if (props.isFavored) {
+    return {
+      iconName: 'custom:heart',
+      buttonText: 'В избранном'
+    }
+  }
+
+  return {
+    iconName: 'custom:heart-outline',
+    buttonText: 'Добавить в избранное'
+  }
+})
 </script>
 
 <template>
@@ -64,6 +86,16 @@ const {
               {{ genre.name }}
             </CinemaSharedUiGenre>
           </div>
+
+          <SharedButton
+            v-animate="{ animationName: 'fade-in-right' }"
+            theme="outline"
+            class="mt-5 p-3 rounded-xl"
+            :custom-icon-name="favoriteOptions.iconName"
+            @click="emit('toggleFavorite')"
+          >
+            {{ favoriteOptions.buttonText }}
+          </SharedButton>
 
           <blockquote
             v-if="movie?.slogan"

@@ -32,3 +32,8 @@ export const DEFAULT_REQUEST_QUERY: RequestQuery = {
 }
 
 export const MOVIE_ACTOR_TYPES = ['actor', 'actress']
+
+/**
+ * Разрешаем сохранять фильмы в подборки до 20
+ */
+export const LIMIT_MAX_FAVORED_MOVIES = 20

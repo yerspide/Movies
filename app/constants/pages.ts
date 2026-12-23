@@ -1,6 +1,6 @@
-import { ROOT_PATH, CINEMA_SEARCH_PATH, MOVIES_PATH, SERIALS_PATH } from '~/constants/routes'
+import { CINEMA_SEARCH_PATH, MOVIES_PATH, ROOT_PATH, SERIALS_PATH } from '~/constants/routes'
 
-export const PAGES_LIST = [
+export const MOVIES_PAGES_LIST = [
   {
     id: 1,
     name: 'Фильмы',
@@ -22,4 +22,4 @@ export const FOOTER_PAGES_LIST = [{
   id: 0,
   name: 'Главная',
   path: ROOT_PATH
-}].concat(PAGES_LIST)
+}].concat(MOVIES_PAGES_LIST)

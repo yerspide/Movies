@@ -1,5 +1,5 @@
-import { serverSupabaseServiceRole } from '#supabase/server'
 import { DB_KEYS } from '#shared/constants/db-keys'
+import { serverSupabaseServiceRole } from '#supabase/server'
 
 import { EMAIL_REGEXP } from '#shared/constants/regexp'
 import { Length } from '#shared/types/enum'
@@ -35,7 +35,9 @@ export default defineEventHandler(async event => {
       email,
       firstName,
       lastName,
-      avatarUrl: ''
+      avatarUrl: '',
+      searchFullName: [firstName, lastName].join(' '),
+      favoriteMovieIds: []
     }
   ])
 

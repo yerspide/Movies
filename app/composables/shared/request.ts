@@ -2,6 +2,12 @@ import { isFetchResponseError } from '~/utils/error'
 import { useSharedLoadingStore } from '~/store/shared/loading'
 import { useSharedNotification } from '~/composables/shared/notification'
 
+interface RequestParams {
+  throwError?: boolean
+  successMessage?: string
+  errorMessage?: string
+}
+
 export function useSharedRequest() {
   const { showErrorCodeNotification, showErrorNotification, showSuccessNotification } = useSharedNotification()
   const sharedLoadingStore = useSharedLoadingStore()
@@ -9,7 +15,7 @@ export function useSharedRequest() {
 
   async function onRequest<T>(
     callback: () => Promise<T>,
-    { throwError = false, successMessage }: { throwError?: boolean, successMessage?: string } = {}
+    { throwError = false, successMessage, errorMessage }: RequestParams = {}
   ) {
     try {
       showLoader()
@@ -27,8 +33,8 @@ export function useSharedRequest() {
         showErrorCodeNotification(error.statusMessage)
       } else {
         showErrorNotification({
-          title: 'Произошла неизвестная ошибка',
-          text: 'Повторите попытку позднее'
+          title: 'Произошла ошибка',
+          text: errorMessage ?? 'Повторите попытку позднее'
         })
       }
 
