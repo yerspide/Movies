@@ -39,8 +39,10 @@ export type Database = {
           avatarUrl: string | null
           created_at: string
           email: string
+          favoriteMovieIds: number[] | null
           firstName: string
           lastName: string
+          searchFullName: string | null
           uid: string | null
         }
         ComputedFields: never
@@ -49,8 +51,10 @@ export type Database = {
           avatarUrl?: string | null
           created_at?: string
           email: string
+          favoriteMovieIds?: number[] | null
           firstName?: string
           lastName: string
+          searchFullName?: string | null
           uid?: string | null
         }
         Update: {
@@ -58,8 +62,10 @@ export type Database = {
           avatarUrl?: string | null
           created_at?: string
           email?: string
+          favoriteMovieIds?: number[] | null
           firstName?: string
           lastName?: string
+          searchFullName?: string | null
           uid?: string | null
         }
         Relationships: []

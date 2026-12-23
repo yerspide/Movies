@@ -1,15 +1,15 @@
+import type { DateTextOptions } from "~/types/date"
 import type { MovieDto } from "~/types/poiskkino"
+import { getRuDateFormatted } from "~/utils/date"
 import {
+  getMovieActors,
+  getMovieAgeRating,
+  getMovieDescription,
+  getMovieGenres,
   getMovieName,
   getMoviePoster,
-  getMovieDescription,
-  getMovieRating,
-  getMovieActors,
-  getMovieGenres,
-  getMovieAgeRating
+  getMovieRating
 } from '~/utils/movie'
-import type { DateTextOptions } from "~/types/date"
-import { getRuDateFormatted } from "~/utils/date"
 
 export function usePoiskkinoSharedCinemaGetters(movie: ComputedRef<MovieDto | null | undefined>) {
   const movieName = computed(() => getMovieName(movie.value ?? {}))
@@ -31,7 +31,7 @@ export function usePoiskkinoSharedCinemaGetters(movie: ComputedRef<MovieDto | nu
 
     return unite(countryNames, ', ')
   })
-  // ['464963', '4860668', '6862424']
+
   const worldPremierDataOptions = computed<DateTextOptions | null>(() => {
     const date = movie.value?.premiere?.world
 
