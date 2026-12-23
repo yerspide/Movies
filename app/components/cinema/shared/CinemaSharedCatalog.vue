@@ -135,7 +135,7 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
 
           <div
             v-if="isMoviesLoading"
-            class="grid grid-cols-3 gap-4 max-md::grid-cols-2 max-sm:grid-cols-1"
+            class="grid grid-cols-3 gap-4 max-md:grid-cols-2 max-sm:grid-cols-1"
           >
              <CinemaSharedCard
               v-for="item in 6"
@@ -178,7 +178,7 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
             </LazyCinemaSharedUiButton>
           </div>
 
-          <div v-else class="grid grid-cols-3 gap-4 max-md::grid-cols-2 max-sm:grid-cols-1">
+          <div v-else class="grid grid-cols-3 gap-4 max-md:grid-cols-2 max-sm:grid-cols-1">
             <CinemaSharedCard
               v-for="movie in movieCards"
               :key="movie.id"
