@@ -88,6 +88,7 @@ const favoriteOptions = computed(() => {
           </div>
 
           <SharedButton
+            v-if="canSave"
             v-animate="{ animationName: 'fade-in-right' }"
             theme="outline"
             class="mt-5 p-3 rounded-xl"
