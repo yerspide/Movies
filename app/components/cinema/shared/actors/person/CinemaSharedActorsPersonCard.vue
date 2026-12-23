@@ -24,14 +24,25 @@ const link = computed(() => `${KINOPOISK_LINK}/name/${props.actor.id}`)
     <CinemaSharedActorsPersonPicture
       width="320"
       height="400"
+      avatar-sizes="320px"
       :photo="actor.photo"
       :actor-name="actorName"
     />
 
-    <div class="flex flex-col gap-1 p-3 h-full">
-      <h3 class="font-semibold word-break text-white group-hover:text-cyan-200">
-        {{ actorName }}
-      </h3>
+    <div class="flex flex-col gap-3 p-3 h-full">
+      <div class="flex flex-col gap-0.5">
+        <h3 :title="actorName" class="font-semibold word-break text-white group-hover:text-cyan-200">
+          {{ actorName }}
+        </h3>
+
+        <p
+          v-if="actor.enName"
+          :title="actor.enName"
+          class="text-sm text-gray-200 word-break"
+        >
+          ({{ actor.enName }})
+        </p>
+      </div>
 
       <p
         v-if="actor.description"

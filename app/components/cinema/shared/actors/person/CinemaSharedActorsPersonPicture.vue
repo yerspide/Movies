@@ -3,6 +3,7 @@ interface Props {
   width: string | number
   height: string | number
   photo?: string | null
+  avatarSizes: string
   actorName: string
 }
 
@@ -18,7 +19,7 @@ const alt = computed(() => `Фотография ${props.actorName}`)
     :height
     :alt
     hide-outline
-    avatar-sizes="320px"
+    :avatar-sizes
     size-class="aspect-3/4"
     icon-class="text-[100px] text-gray-500"
     image-class="transition duration-500 group-hover:scale-102"
