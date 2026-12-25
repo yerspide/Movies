@@ -1,0 +1,3 @@
+export const PROFILE_SEARCH_PAGE_SIZE = 10
+export const PROFILE_SEARCH_MIN_LENGTH = 2
+export const PROFILE_SEARCH_MAX_LENGTH = 80

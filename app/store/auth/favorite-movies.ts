@@ -21,12 +21,12 @@ export const useAuthFavoriteMoviesStore = defineStore('AuthFavoriteMovies', () =
       isLoading.value = true
       isLoadingError.value = false
 
+      // Сохраняем состояние чтобы потом их сравнивать и в случае различия делать новый запрос
+      savedIds.value = ids
+
       const request = await getMoviesByIdApi(ids)
 
       movies.value = request.data?.docs
-
-      // Сохраняем состояние чтобы потом их сравнивать и в случае различия делать новый запрос
-      savedIds.value = ids
 
       return request
     } catch (error) {

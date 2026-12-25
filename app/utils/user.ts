@@ -1,7 +1,7 @@
 import { unite } from '~/utils/text'
 import { AVATARS_STORAGE_PATH_START } from '#shared/constants/storage'
 
-export function getUserFullname(fields: Profile) {
+export function getUserFullname(fields: Pick<Profile, 'firstName' | 'lastName'>) {
   return unite([fields.firstName, fields.lastName])
 }
 

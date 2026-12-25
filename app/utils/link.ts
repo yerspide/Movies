@@ -1,6 +1,6 @@
+import { LINK_FROM_TEXT_REGEXP } from '#shared/constants/regexp'
 import type { ParsedTextWithLinks } from '~/types/text'
 import { SegmentType } from '~/types/text'
-import { LINK_FROM_TEXT } from '#shared/constants/regexp'
 
 export function getAbsoluteUrl(href: string, absolutePath: string) {
   return isAbsoluteUrl(href) ? href : new URL(href, absolutePath).toString()
@@ -16,7 +16,7 @@ function isAbsoluteUrl(href: string) {
 }
 
 export function getTextPartsWithLinks(text: string, absolutePath: string): ParsedTextWithLinks[] {
-  const segments = text.split(LINK_FROM_TEXT)
+  const segments = text.split(LINK_FROM_TEXT_REGEXP)
   const parts: ParsedTextWithLinks[] = []
   let index = 0
 

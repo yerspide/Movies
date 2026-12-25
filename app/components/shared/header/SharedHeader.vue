@@ -2,6 +2,7 @@
 import { useWindowScroll, useWindowSize, watchDebounced } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { useAuthUser } from '~/composables/auth/user'
+import { useSharedModal } from '~/composables/shared/modal'
 import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'
 import { MOVIES_PAGES_LIST } from '~/constants/pages'
 import { ROOT_PATH } from '~/constants/routes'
@@ -15,12 +16,17 @@ const props = defineProps<Props>()
 
 const route = useRoute()
 
-const { isLoggedIn } = useAuthUser()
+const { isLoggedIn, userBaseInfo } = useAuthUser()
 const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
 const { loading: currentProfileLoading } = storeToRefs(authCurrentUserProfileStore)
 
 const menuActive = ref(false)
-const searchStr = ref('')
+
+const {
+  active: searchDialogActive,
+  open: openSearchDialog,
+  close: closeSearchDialog
+} = useSharedModal()
 
 const { width: windowWidth } = useWindowSize()
 
@@ -43,13 +49,26 @@ function closeMenu() {
   menuActive.value = false
 }
 
+function onOpenSearchModal() {
+  closeMenu()
+  openSearchDialog()
+}
+
 watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAULT })
 
-watch(route, () => { menuActive.value = false })
+watch(route, () => {
+  menuActive.value = false
+  closeSearchDialog()
+})
+
+defineOptions({
+  inheritAttrs: false
+})
 </script>
 
 <template>
   <header
+    v-bind="$attrs"
     class="
       w-without-scrollbar border-b border-white/10 bg-gray-950 shadow-lg
       shadow-black/20 transition-transform duration-500 will-change-transform
@@ -59,7 +78,7 @@ watch(route, () => { menuActive.value = false })
       'rounded-b-xl': menuActive
     }"
   >
-    <div class="relative overflow-hidden">
+    <div class="relative  overflow-hidden">
       <div class="container relative flex flex-col">
         <div class="flex min-h-20 items-center justify-between gap-6 max-md:min-h-16 max-sm:gap-3">
           <div class="flex min-w-0 items-center gap-8 max-xl:gap-5">
@@ -84,12 +103,17 @@ watch(route, () => { menuActive.value = false })
           </div>
 
           <div class="z-2 flex shrink-0 items-center gap-3 max-sm:gap-2">
-            <LazySharedInput
+            <LazySharedButton
               v-if="isLoggedIn"
-              v-model="searchStr"
-              label="Поиск по людям"
-              class="w-64 max-xl:w-52 max-lg:hidden"
-            />
+              type="button"
+              theme="outline"
+              custom-icon-name="custom:magnify"
+              icon-class="text-cyan-200"
+              class="p-2 rounded-xl max-sm:px-1.5"
+              @click="onOpenSearchModal"
+            >
+              Поиск <span class="max-sm:hidden">по людям</span>
+            </LazySharedButton>
 
             <LazySharedHeaderLoginLink
               v-if="!isLoggedIn"
@@ -125,30 +149,29 @@ watch(route, () => { menuActive.value = false })
               <SharedHeaderLinks :items="MOVIES_PAGES_LIST" />
             </nav>
 
-            <LazySharedInput
-              v-if="isLoggedIn"
-              v-model="searchStr"
-              label="Поиск по людям"
-              class="w-full"
-            />
-
             <LazySharedHeaderLoginLink v-if="!isLoggedIn" class="max-lg:w-full" />
           </LazySharedAccordion>
         </ClientOnly>
       </div>
 
-      <LazySharedVisualSpot
+      <SharedVisualSpot
         bg-class="bg-cyan-300"
         size-class="size-24"
         blur-class="blur-[90px]"
-        class="absolute -left-10 top-0 opacity-30"
+        class="pointer-events-none absolute -left-10 top-0 opacity-30"
       />
-      <LazySharedVisualSpot
+
+      <SharedVisualSpot
         bg-class="bg-violet-300"
         size-class="size-24"
         blur-class="blur-[100px]"
-        class="absolute -right-10 -top-8 opacity-20"
+        class="pointer-events-none absolute -right-10 -top-8 opacity-20"
       />
     </div>
   </header>
+
+  <SharedModalPeopleSearch
+    v-model:active="searchDialogActive"
+    :owner-uid="userBaseInfo?.uid"
+  />
 </template>

@@ -12,7 +12,7 @@ import { SHORT_TITLE } from '~/constants/app'
       alt="Изображение логотипа"
     />
 
-    <p class="text-2xl font-semibold max-xl:text-xl max-md:text-base max-sm:text-sm">
+    <p class="text-2xl font-semibold max-xl:text-xl max-md:text-base max-sm:text-xs">
       {{ SHORT_TITLE }}
     </p>
   </div>

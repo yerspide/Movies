@@ -2,7 +2,7 @@ import { serverSupabaseServiceRole, serverSupabaseUser } from '#supabase/server'
 import { DB_KEYS } from '#shared/constants/db-keys'
 
 export default defineEventHandler(async event => {
-  const { ids } = await readBody<{ ids: string[] }>(event)
+  const { ids } = await readBody<{ ids: number[] }>(event)
   const supabase = serverSupabaseServiceRole<Database>(event)
   const user = await serverSupabaseUser(event)
   const uid = user?.sub

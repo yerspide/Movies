@@ -75,6 +75,7 @@ await usePoiskkinoFetch(`favored-movies-${routeUid.value}`, async () => {
 
   return true
 }, {
+  watch: [profile],
   lazy: true,
 })
 
@@ -168,7 +169,7 @@ useSharedPageIndexing('noindex, nofollow')
           v-for="movie in favoredMovies"
           :key="movie.id!"
           :movie
-          can-save
+          :can-save="isOwner"
           is-favored
           @toggle-favorite="onToggleFavoriteMovie(movie.id!)"
         />

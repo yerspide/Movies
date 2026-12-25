@@ -1,4 +1,10 @@
-import type { ProfileRequestUid, UserMainInfo, ProfileUpdateOptions } from '#shared/types/user'
+import type {
+  ProfileRequestUid,
+  ProfileSearchRequest,
+  ProfileSearchResponse,
+  UserMainInfo,
+  ProfileUpdateOptions
+} from '#shared/types/user'
 import type { FetchOptions } from 'ofetch'
 
 export function authUserSignUpApi(body: UserBaseInfo) {
@@ -15,6 +21,10 @@ export function getAuthUserMeApi(headers: FetchOptions['headers']) {
 
 export function getAuthProfileByUidApi(query: ProfileRequestUid) {
   return $fetch('/api/auth/profile', { method: 'GET', query })
+}
+
+export function searchAuthProfilesApi(query: ProfileSearchRequest) {
+  return $fetch<ProfileSearchResponse>('/api/auth/profiles/search', { method: 'GET', query })
 }
 
 export function updateAuthProfileApi(body: ProfileUpdateOptions) {

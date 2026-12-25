@@ -34,4 +34,21 @@ export interface ProfileRequestUid {
   uid: string
 }
 
-export type ProfileUpdateOptions = Omit<Profile, 'created_at' | 'uid' | 'email'>
+export interface ProfileSearchRequest {
+  searchFullName: string
+  page: number
+}
+
+export interface ProfileSearchResult {
+  uid: string
+  firstName: string
+  lastName: string
+  avatarUrl: string | null
+}
+
+export interface ProfileSearchResponse {
+  profiles: ProfileSearchResult[]
+  hasMore: boolean
+}
+
+export type ProfileUpdateOptions = Pick<Profile, 'firstName' | 'lastName' | 'avatarUrl' | 'about'>
