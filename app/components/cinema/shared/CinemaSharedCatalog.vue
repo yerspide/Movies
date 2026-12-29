@@ -217,7 +217,7 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
     </div>
 
     <ClientOnly>
-      <SharedPageSpotsDecorate />
+      <SharedPageDecorateSpots />
     </ClientOnly>
   </div>
 </template>

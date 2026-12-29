@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import { useAuthProfileGetters } from '~/composables/auth/profile/getters'
 import { useAuthUser } from '~/composables/auth/user'
+import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
 import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
 import { SHORT_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
-import { useAuthUserProfileStore } from '~/store/auth/user-profile'
-import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
-import { useAuthProfileGetters } from '~/composables/auth/profile/getters'
-import { useAuthFavoriteMoviesStore } from '~/store/auth/favorite-movies'
-import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
 import { MOVIES_PAGES_LIST } from '~/constants/pages'
+import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
+import { useAuthFavoriteMoviesStore } from '~/store/auth/favorite-movies'
+import { useAuthUserProfileStore } from '~/store/auth/user-profile'
 
 definePageMeta({
   layout: 'main',
@@ -215,7 +215,7 @@ useSharedPageIndexing('noindex, nofollow')
     </div>
 
     <ClientOnly>
-      <SharedPageSpotsDecorate />
+      <SharedPageDecorateSpots />
     </ClientOnly>
   </div>
 </template>

@@ -4,6 +4,11 @@ import { useSharedModalInstance } from '~/composables/shared/modal/instance'
 import { MAIN_MODAL_KEY } from '~/constants/modal'
 import { useSharedLoadingStore } from '~/store/shared/loading'
 import type { ModalInstanceController } from '~/types/modal'
+import { useSharedDateRange } from '~/composables/shared/date/range'
+import { useSharedLogo } from '~/composables/shared/logo'
+
+const { isNewYearRange } = useSharedDateRange()
+const { setFavicon } = useSharedLogo()
 
 const sharedLoadingStore = useSharedLoadingStore()
 const { isLoading } = storeToRefs(sharedLoadingStore)
@@ -27,6 +32,8 @@ provide<ModalInstanceController>(MAIN_MODAL_KEY, {
   close: closeModal,
   toggle: toggleModal
 })
+
+setFavicon()
 </script>
 
 <template>
@@ -51,5 +58,12 @@ provide<ModalInstanceController>(MAIN_MODAL_KEY, {
         @close="closeModal"
       />
     </SharedVisualTransitionFade>
+
+    <ClientOnly>
+      <LazySharedPageDecorateSnowfall
+        v-if="isNewYearRange"
+        class="fixed inset-0 z-20 overflow-hidden"
+      />
+    </ClientOnly>
   </div>
 </template>

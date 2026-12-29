@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { SHORT_TITLE } from '~/constants/app'
+import { useSharedLogo } from '~/composables/shared/logo'
+
+const { logoPath } = useSharedLogo()
 </script>
 
 <template>
   <div class="flex items-center gap-3">
     <NuxtImg
-      src="/icons/logo.svg"
+      :src="logoPath"
       width="60"
       height="60"
       class="max-xl:size-10 max-sm:size-7"

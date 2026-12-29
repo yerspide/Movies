@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
-import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { useSharedPageIndexing } from '~/composables/shared/page-indexing'
 import { SHORT_TITLE } from '~/constants/app'
+import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { PROFILE_PATH } from '~/constants/routes'
+import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
 
 definePageMeta({
   middleware: ['check-authorization'],
@@ -86,7 +86,7 @@ useSharedPageIndexing('noindex, nofollow')
     </div>
 
     <ClientOnly>
-      <SharedPageSpotsDecorate />
+      <SharedPageDecorateSpots />
     </ClientOnly>
   </div>
 </template>

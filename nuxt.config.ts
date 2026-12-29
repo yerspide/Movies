@@ -32,13 +32,6 @@ export default defineNuxtConfig({
           content: DEFAULT_DESCRIPTION
         }
       ],
-      link: [
-        {
-          rel: 'icon',
-          type: 'image/svg+xml',
-          href: '/icons/logo.svg'
-        }
-      ]
     }
   },
 

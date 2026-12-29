@@ -232,7 +232,7 @@ useSharedAllMeta({
     </div>
 
     <ClientOnly>
-      <SharedPageSpotsDecorate />
+      <SharedPageDecorateSpots />
     </ClientOnly>
   </section>
 </template>
