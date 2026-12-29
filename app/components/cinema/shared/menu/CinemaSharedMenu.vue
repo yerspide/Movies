@@ -7,12 +7,14 @@ import { useScreenBreakpoints } from '~/composables/shared/screen-breakpoints'
 interface Props {
   genresOptions: SelectItem<string>[]
   genresLoading?: boolean
+  hasChanges?: boolean
 }
 
 defineProps<Props>()
 
 const emit = defineEmits<{
   reset: []
+  apply: []
 }>()
 
 const genre = defineModel<string>('genre', { required: true })
@@ -45,7 +47,11 @@ const popperAutoSize = computed(() => [isSm, isMd, isLg].some(({ value }) => !!v
 
         <button
           type="button"
-          class="cursor-pointer text-xs text-gray-400 transition hover:text-white"
+          class="
+            cursor-pointer text-xs text-gray-400 transition enabled:hover:text-white disabled:cursor-not-allowed
+            disabled:opacity-50
+          "
+          :disabled="!hasChanges"
           @click="emit('reset')"
         >
           Сбросить
@@ -106,6 +112,15 @@ const popperAutoSize = computed(() => [isSm, isMd, isLg].some(({ value }) => !!v
           popper-class="max-lg:w-full"
         />
       </CinemaSharedMenuItemContainer>
+
+      <SharedButton
+        theme="blue"
+        class="p-1.5 justify-center rounded-md text-sm"
+        :disabled="!hasChanges"
+        @click="emit('apply')"
+      >
+        {{ hasChanges ? 'Поиск' : 'Нет изменений' }}
+      </SharedButton>
     </div>
   </aside>
 </template>

@@ -96,6 +96,7 @@ whenever(() => props.profile, (actualData) => {
               :loading="showLoading"
               rounded-class="rounded-2xl"
               edit-button-class="size-10 rounded-xl absolute bottom-4 right-4"
+              can-show-image-in-modal
               @upload-file="file = $event"
             />
           </div>

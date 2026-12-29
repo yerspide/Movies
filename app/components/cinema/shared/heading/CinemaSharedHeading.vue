@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { MovieDto } from '~/types/poiskkino'
 import { usePoiskkinoSharedCinemaGetters } from '~/composables/poiskkino/shared/cinema/getters'
+import { useSharedGoBack } from '~/composables/shared/go-back'
+import { MOVIES_PATH, SERIALS_PATH } from '~/constants/routes'
 
 interface Props {
   movie?: MovieDto | null
@@ -23,6 +25,7 @@ const {
   worldPremierDataOptions,
   genres,
   ageRating,
+  isSeries,
   countries
 } = usePoiskkinoSharedCinemaGetters(computed(() => props.movie))
 
@@ -39,17 +42,29 @@ const favoriteOptions = computed(() => {
     buttonText: 'Добавить в избранное'
   }
 })
+
+const fallbackPath = computed(() => isSeries.value ? SERIALS_PATH : MOVIES_PATH)
+const { canGoBack, goBack } = useSharedGoBack(fallbackPath)
+
+const backLinkText = computed(() => {
+  if (canGoBack.value) {
+    return 'Вернуться назад'
+  }
+
+  const cinemaTarget = isSeries.value ? 'к сериалам' : 'к фильмам'
+
+  return `Вернуться ${cinemaTarget}`
+})
 </script>
 
 <template>
-  <div
-    class="
-      grid items-start gap-14 grid-cols-[300px_1fr] max-md:gap-9 max-lg:grid-cols-1
-    "
-  >
+  <div class="grid items-start gap-14 grid-cols-[300px_1fr] max-md:gap-9 max-lg:grid-cols-1">
     <SharedSkeleton :loading>
       <template #skeleton="{ skeletonClass }">
-        <div class="w-75 h-112.5 mx-auto rounded-3xl" :class="skeletonClass" />
+        <div class="flex flex-col gap-5">
+          <div class="rounded-full w-1/2 h-5 mt-1" :class="skeletonClass" />
+          <div class="w-75 h-112.5 mx-auto rounded-3xl" :class="skeletonClass" />
+        </div>
 
         <div class="flex flex-col gap-4">
           <div class="h-5 mt-1 w-28 rounded-full" :class="skeletonClass" />
@@ -60,16 +75,27 @@ const favoriteOptions = computed(() => {
       </template>
 
       <template #default>
-        <CinemaSharedPoster
-          :src="posterUrl"
-          :movie-name
-          :rating="movie?.rating"
-          class="mx-auto w-full max-w-75"
-        />
+        <div class="flex flex-col gap-5">
+          <SharedButton
+            theme="link"
+            custom-icon-name="custom:arrow-left"
+            @click="goBack"
+          >
+            {{ backLinkText }}
+          </SharedButton>
+
+          <CinemaSharedPoster
+            :src="posterUrl"
+            :movie-name
+            :rating="movie?.rating"
+            class="mx-auto w-full max-w-75"
+            can-show-image-in-modal
+          />
+        </div>
 
         <div class="min-w-0 pt-2">
           <p class="text-sm font-semibold uppercase tracking-widest text-cyan-300">
-            Фильм
+            {{ isSeries ? 'Сериал' : 'Фильм' }}
             <span v-if="movie?.year"> · {{ movie.year }}</span>
           </p>
 

@@ -3,6 +3,8 @@ import { IMAGE_ALLOWED_TYPES } from '#shared/constants/image'
 import { useFileDialog } from '@vueuse/core'
 import { useSharedImage } from '~/composables/shared/image'
 import type { VueClassType } from '~/types'
+import LazySharedModalImage from '~/components/shared/modal/SharedModalImage.vue'
+import { useSharedModal } from '~/composables/shared/modal'
 
 interface Props {
   avatarUrl?: string | null
@@ -18,6 +20,7 @@ interface Props {
   iconClass?: VueClassType
   imageClass?: VueClassType
   hideOutline?: boolean
+  canShowImageInModal?: boolean
 }
 
 const props = defineProps<Props>()
@@ -27,6 +30,16 @@ interface Emits {
 }
 
 const emit = defineEmits<Emits>()
+
+const { open } = useSharedModal(LazySharedModalImage)
+
+function onOpenImageInModal() {
+  if (props.canShowImageInModal && imageSource.value) {
+    open({
+      imageSrc: imageSource.value
+    })
+  }
+}
 
 const avatarContainer = ref<HTMLElement | null>(null)
 
@@ -112,7 +125,11 @@ onMounted(syncImageStateFromElement)
           :sizes="avatarSizes"
           preset="q80"
           class="size-full mx-auto object-cover"
-          :class="imageClass"
+          :class="[
+            imageClass,
+            { 'cursor-pointer': canShowImageInModal }
+          ]"
+          @click="onOpenImageInModal"
           @load="onImageLoaded"
           @error="onImageLoadedError"
         />

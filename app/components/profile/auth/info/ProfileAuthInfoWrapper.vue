@@ -38,6 +38,7 @@ const { userFullname, avatarAlt, dateOfCreateOptions } = useAuthProfileGetters(c
             size-class="size-52 max-sm:size-40"
             :loading
             rounded-class="rounded-2xl"
+            can-show-image-in-modal
           />
         </div>
 

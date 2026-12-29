@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useWindowScroll, useWindowSize, watchDebounced } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
+import LazySharedModalPeopleSearch from '~/components/shared/modal/SharedModalPeopleSearch.vue'
 import { useAuthUser } from '~/composables/auth/user'
 import { useSharedModal } from '~/composables/shared/modal'
 import { WATCH_DEBOUNCE_CALLBACK_DEFAULT } from '~/constants/app'
@@ -23,10 +24,9 @@ const { loading: currentProfileLoading } = storeToRefs(authCurrentUserProfileSto
 const menuActive = ref(false)
 
 const {
-  active: searchDialogActive,
   open: openSearchDialog,
   close: closeSearchDialog
-} = useSharedModal()
+} = useSharedModal(LazySharedModalPeopleSearch)
 
 const { width: windowWidth } = useWindowSize()
 
@@ -51,7 +51,9 @@ function closeMenu() {
 
 function onOpenSearchModal() {
   closeMenu()
-  openSearchDialog()
+  openSearchDialog({
+    ownerUid: userBaseInfo.value?.uid
+  })
 }
 
 watchDebounced(windowWidth, closeMenu, { debounce: WATCH_DEBOUNCE_CALLBACK_DEFAULT })
@@ -60,15 +62,10 @@ watch(route, () => {
   menuActive.value = false
   closeSearchDialog()
 })
-
-defineOptions({
-  inheritAttrs: false
-})
 </script>
 
 <template>
   <header
-    v-bind="$attrs"
     class="
       w-without-scrollbar border-b border-white/10 bg-gray-950 shadow-lg
       shadow-black/20 transition-transform duration-500 will-change-transform
@@ -169,9 +166,4 @@ defineOptions({
       />
     </div>
   </header>
-
-  <SharedModalPeopleSearch
-    v-model:active="searchDialogActive"
-    :owner-uid="userBaseInfo?.uid"
-  />
 </template>

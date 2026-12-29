@@ -1,15 +1,10 @@
 <script setup lang="ts" generic="T extends string">
-import { getFirstLetterUppercase } from '~/utils/text'
-
 interface Props {
   text: T
   active?: boolean
 }
 
 const props = defineProps<Props>()
-
-
-const optionTextCapitalized = computed(() => getFirstLetterUppercase(props.text))
 </script>
 
 <template>
@@ -28,7 +23,7 @@ const optionTextCapitalized = computed(() => getFirstLetterUppercase(props.text)
     "
   >
     <span class="truncate">
-      {{ optionTextCapitalized }}
+      {{ text }}
     </span>
     <span
       v-if="active"

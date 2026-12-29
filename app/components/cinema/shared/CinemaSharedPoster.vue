@@ -1,14 +1,27 @@
 <script setup lang="ts">
 import type { MovieDto } from '~/types/poiskkino'
 import { MOVIES_PATH_SOURCES } from '~/constants/movie-sources'
+import LazySharedModalImage from '~/components/shared/modal/SharedModalImage.vue'
+import { useSharedModal } from '~/composables/shared/modal'
 
 interface Props {
   src?: string
   movieName: string
   rating?: MovieDto['rating']
+  canShowImageInModal?: boolean
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+
+const { open: openImageModal } = useSharedModal(LazySharedModalImage)
+
+function onOpenModalImage() {
+  if (props.canShowImageInModal && props.src) {
+    openImageModal({
+      imageSrc: props.src
+    })
+  }
+}
 </script>
 
 <template>
@@ -22,7 +35,9 @@ defineProps<Props>()
         height="900"
         sizes="300px"
         preset="q80"
+        :class="{ 'cursor-pointer': canShowImageInModal }"
         class="aspect-2/3 size-full object-cover"
+        @click="onOpenModalImage"
       />
 
       <div v-else class="flex aspect-2/3 items-center justify-center px-6 text-center text-gray-500">

@@ -9,9 +9,9 @@ interface Props {
 
 defineProps<Props>()
 
-const active = defineModel<boolean>('active', {
-  required: true
-})
+const emit = defineEmits<{
+  close: []
+}>()
 
 const searchStr = ref('')
 
@@ -40,8 +40,9 @@ useIntersectionObserver(loadMoreTrigger, ([entry]) => {
 
 <template>
   <SharedModalMain
-    v-model:active="active"
     title="Поиск по людям"
+    window-class="max-w-xl"
+    @close="emit('close')"
   >
     <div class="p-4">
       <LazySharedInput

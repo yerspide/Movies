@@ -21,13 +21,16 @@ defineProps<Props>()
     </div>
 
     <div class="grid grid-cols-5 gap-3 max-lg:grid-cols-3 max-md:grid-cols-2">
-      <CinemaSharedActorsPersonCard
-        v-for="person in actors"
-        :key="person.id"
+      <div
+        v-for="actor in actors"
+        :key="actor.id"
         v-animate="{ duration: 2000 }"
-        :actor="person"
-        class="rounded-2xl"
-      />
+      >
+        <CinemaSharedActorsPersonCard
+          :actor
+          class="rounded-2xl"
+        />
+      </div>
     </div>
   </div>
 </template>

@@ -32,6 +32,8 @@ export function usePoiskkinoSharedCinemaGetters(movie: ComputedRef<MovieDto | nu
     return unite(countryNames, ', ')
   })
 
+  const isSeries = computed(() => movie.value?.isSeries)
+
   const worldPremierDataOptions = computed<DateTextOptions | null>(() => {
     const date = movie.value?.premiere?.world
 
@@ -52,6 +54,7 @@ export function usePoiskkinoSharedCinemaGetters(movie: ComputedRef<MovieDto | nu
     backdropUrl,
     worldPremierDataOptions,
     actors,
+    isSeries,
     ratingList,
     facts,
     genres,

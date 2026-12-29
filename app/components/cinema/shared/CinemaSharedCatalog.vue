@@ -5,7 +5,6 @@ import { usePoiskkinoFetch } from '~/composables/poiskkino/fetch'
 import { usePoiskKinoSharedFilterGenresOptions } from '~/composables/poiskkino/shared/filter/genres-options'
 import { usePoiskKinoMoviePageable } from '~/composables/poiskkino/shared/movie-pageable'
 import { usePoiskkinoSharedQuery } from '~/composables/poiskkino/shared/query'
-import { TRIGGER_FILTERS_REQUEST_BY_DELAY } from '~/constants/poiskkino'
 import { CINEMA_SEARCH_PATH } from '~/constants/routes'
 import { usePoiskKinoSharedGenresStore } from '~/store/poiskkino/shared/genres'
 import type { MovieType, MoviesDto } from '~/types/poiskkino'
@@ -34,7 +33,9 @@ const {
   sort,
   type,
   rating,
-  requestQuery,
+  queryForRequest,
+  hasChanges,
+  applyQueryForRequest,
   reset: resetQuery
 } = usePoiskkinoSharedQuery({ movieType: props.defaultContentType })
 
@@ -44,13 +45,12 @@ const { getMovieGenres } = poiskKinoSharedGenresStore
 const { options: genresOptions } = usePoiskKinoSharedFilterGenresOptions(genresList)
 
 // Добавляем задержку применения изменений чтобы при случае ввода в инпут не спамить запросами
-const requestQueryDebounced = refDebounced(requestQuery, TRIGGER_FILTERS_REQUEST_BY_DELAY)
 
 const { data: moviesData, error: moviesError, pending: isMoviesLoading } = await usePoiskkinoFetch<MoviesDto>(
   `poiskkino-${props.defaultContentType}`,
-    () => getMoviesListPageableApi(requestQuery.value),
+    () => getMoviesListPageableApi(queryForRequest.value),
   {
-    watch: [requestQueryDebounced],
+    watch: [queryForRequest],
     lazy: true
   }
 )
@@ -63,7 +63,7 @@ const {
   loadNext
 } = usePoiskKinoMoviePageable({
   data: moviesData,
-  requestQuery
+  requestQuery: computed(() => queryForRequest.value)
 })
 
 await usePoiskkinoFetch('poiskkino-title-genres', getMovieGenres, {
@@ -108,7 +108,9 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
           v-model:sort="sort"
           :genres-options="genresOptions"
           :genres-loading="isGenresLoading"
+          :has-changes
           class="sticky top-24 max-lg:static"
+          @apply="applyQueryForRequest"
           @reset="resetQuery"
         />
 
