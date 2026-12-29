@@ -85,7 +85,7 @@ useSharedAllMeta({
 
 <template>
   <section
-    class="w-without-scrollbar relative min-h-[70vh] bg-gray-950 text-gray-100"
+    class="relative min-h-[70vh] bg-gray-950 text-gray-100"
     :class="HEADER_PADDING_CLASSES"
   >
     <div class="relative z-2 container py-12 max-sm:py-8">

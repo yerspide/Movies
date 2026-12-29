@@ -58,7 +58,7 @@ useSharedPageIndexing('index, follow')
 
 <template>
   <main
-    class="w-without-scrollbar relative isolate min-h-screen overflow-hidden bg-gray-950 pb-20"
+    class="relative isolate min-h-screen overflow-hidden bg-gray-950 pb-20"
     :class="HEADER_PADDING_CLASSES"
   >
     <SharedVisualSpot

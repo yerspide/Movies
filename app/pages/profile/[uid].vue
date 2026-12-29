@@ -88,10 +88,7 @@ useSharedPageIndexing('noindex, nofollow')
 
 <template>
   <div
-    class="
-      w-without-scrollbar flex flex-col relative min-h-screen overflow-hidden bg-gray-950 text-gray-100
-      pb-12
-    "
+    class="flex flex-col relative min-h-screen overflow-hidden bg-gray-950 text-gray-100 pb-12"
     :class="HEADER_PADDING_CLASSES"
   >
     <div class="relative z-2">

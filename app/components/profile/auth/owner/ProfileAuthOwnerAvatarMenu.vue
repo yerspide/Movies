@@ -59,7 +59,7 @@ function onSignOut() {
 
     </div>
 
-    <div class="p-2">
+    <div class="p-2 flex flex-col gap-1">
       <SharedMenuButtonItem
         :to="ROOT_PATH"
         custom-icon-name="custom:grid"

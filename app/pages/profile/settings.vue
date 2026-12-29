@@ -5,6 +5,7 @@ import { SHORT_TITLE } from '~/constants/app'
 import { HEADER_PADDING_CLASSES } from '~/constants/classes'
 import { PROFILE_PATH } from '~/constants/routes'
 import { useAuthCurrentUserProfileStore } from '~/store/auth/current-user-profile'
+import type { ProfileUpdateOptions } from '#shared/types/user'
 
 definePageMeta({
   middleware: ['check-authorization'],
@@ -14,6 +15,10 @@ definePageMeta({
 const authCurrentUserProfileStore = useAuthCurrentUserProfileStore()
 const { profile, loading } = storeToRefs(authCurrentUserProfileStore)
 const { updateProfile } = authCurrentUserProfileStore
+
+function onSubmitChanges({ form, file }: { form: ProfileUpdateOptions; file?: File }) {
+  updateProfile(form, file)
+}
 
 useHead({
   title: `${SHORT_TITLE} - настройки пользователя`,
@@ -72,7 +77,7 @@ useSharedPageIndexing('noindex, nofollow')
             <ProfileAuthInfoFormChange
               :profile
               :loading
-              @submit="(event) => updateProfile(event.form, event.file)"
+              @submit="onSubmitChanges"
             />
           </div>
         </div>

@@ -24,7 +24,7 @@ useCanonicalLink()
 </script>
 
 <template>
-  <div :class="HEADER_PADDING_CLASSES" class="w-without-scrollbar">
+  <div :class="HEADER_PADDING_CLASSES">
     <section>
       <CinemaSharedCatalog
         :default-content-type="MovieType.SERIES"

@@ -67,7 +67,7 @@ watch(route, () => {
 <template>
   <header
     class="
-      w-without-scrollbar border-b border-white/10 bg-gray-950 shadow-lg
+      border-b border-white/10 bg-gray-950 shadow-lg
       shadow-black/20 transition-transform duration-500 will-change-transform
     "
     :class="{

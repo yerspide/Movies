@@ -11,11 +11,11 @@ const canHideHeader = computed(() => CAN_HIDE_FOR_ROUTES.includes(route.path))
 
 <template>
   <div class="flex flex-col min-h-screen">
-    <SharedHeader class="fixed z-10 top-0 w-full" :can-hide="canHideHeader" />
-    <main class="flex flex-col grow">
+    <SharedHeader class="w-without-scrollbar fixed z-10 top-0" :can-hide="canHideHeader" />
+    <main class="w-without-scrollbar flex flex-col grow">
       <slot />
     </main>
 
-    <SharedFooter class="mt-auto" />
+    <SharedFooter class="w-without-scrollbar mt-auto" />
   </div>
 </template>
