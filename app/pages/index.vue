@@ -20,13 +20,19 @@ useCanonicalLink()
     <section>
       <InfoSectionMain :class="HEADER_PADDING_CLASSES" />
     </section>
-    <section>
+    <section class="container">
       <InfoSectionFeatures />
     </section>
-    <section>
+    <section class="container">
       <InfoSectionDemoMovie />
     </section>
-    <section>
+    <section class="container">
+      <InfoSectionQuickExplore />
+    </section>
+    <section class="container">
+      <InfoSectionCollectionBanner />
+    </section>
+    <section class="container">
       <InfoSectionSources />
     </section>
   </div>

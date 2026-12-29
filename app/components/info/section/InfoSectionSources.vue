@@ -62,19 +62,20 @@ const sourceNamesList = Object.values(MOVIES_PATH_SOURCES).map(({ id, name }) =>
           <p class="text-3xl font-medium text-gray-100 max-lg:text-2xl max-md:text-base">
             {{ source.name }}
           </p>
+
           <p class="text-gray-200 max-md:text-xs">
             {{ source.description }}
           </p>
 
 
-           <SharedVisualSpot
-              v-if="source.spotClass"
-              v-animate="{ delay: 900 * (idx + 1), animationName: 'fade-in-right' }"
-              :bg-class="source.spotClass"
-              size-class="size-30"
-              blur-class="blur-[120px]"
-              class="absolute -top-1/2 right-0"
-            />
+          <SharedVisualSpot
+            v-if="source.spotClass"
+            v-animate="{ delay: 900 * (idx + 1), animationName: 'fade-in-right' }"
+            :bg-class="source.spotClass"
+            size-class="size-30"
+            blur-class="blur-[120px]"
+            class="absolute -top-1/2 right-0"
+          />
         </article>
       </div>
     </div>

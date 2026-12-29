@@ -1,5 +1,6 @@
 import { LOGIN_PATH, MOVIES_PATH, PROFILE_PATH, SERIALS_PATH } from '~/constants/routes'
 import { useAuthUser } from '~/composables/auth/user'
+import type { PageCardItem } from '~/types/page-cards'
 
 export function usePoiskkinoSharedInfoFeatures() {
   const { isLoggedIn, userBaseInfo } = useAuthUser()
@@ -8,7 +9,7 @@ export function usePoiskkinoSharedInfoFeatures() {
     userBaseInfo.value?.uid ? `${PROFILE_PATH}/${userBaseInfo.value.uid}` : LOGIN_PATH
   )
 
-  const featuresList = computed(() => [
+  const featuresList = computed<PageCardItem[]>(() => [
     {
       id: 1,
       category: 'Каталог',
