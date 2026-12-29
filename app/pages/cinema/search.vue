@@ -88,7 +88,7 @@ useSharedAllMeta({
     class="w-without-scrollbar relative min-h-[70vh] bg-gray-950 text-gray-100"
     :class="HEADER_PADDING_CLASSES"
   >
-    <div class="container py-12 max-sm:py-8">
+    <div class="relative z-2 container py-12 max-sm:py-8">
       <SharedPageHead class="mb-8 mt-8 max-w-2xl">
         <template #eyebrow>
           Поиск
@@ -230,5 +230,9 @@ useSharedAllMeta({
         </LazyCinemaSharedUiButton>
       </div>
     </div>
+
+    <ClientOnly>
+      <SharedPageSpotsDecorate />
+    </ClientOnly>
   </section>
 </template>

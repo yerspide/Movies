@@ -75,7 +75,7 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
 
 <template>
   <div class="relative min-h-[70vh] bg-gray-950 text-gray-100">
-    <div class="container py-12 max-sm:py-8">
+    <div class="relative z-2 container py-12 max-sm:py-8">
       <SharedPageHead class="mb-9 mt-8 max-w-2xl">
         <template #eyebrow>
           {{ eyebrow }}
@@ -215,5 +215,9 @@ const GRID_TEMPLATE_CLASS = 'grid-cols-[260px_minmax(0,1fr)] max-lg:grid-cols-1'
         </LazyCinemaSharedUiButton>
       </div>
     </div>
+
+    <ClientOnly>
+      <SharedPageSpotsDecorate />
+    </ClientOnly>
   </div>
 </template>

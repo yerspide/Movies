@@ -27,7 +27,7 @@ useSharedPageIndexing('noindex, nofollow')
     :class="HEADER_PADDING_CLASSES"
     class="relative min-h-screen overflow-hidden bg-gray-950 pb-16 text-gray-100"
   >
-    <div class="container py-12 max-sm:py-8">
+    <div class="relative z-2 container py-12 max-sm:py-8">
       <NuxtLink
         v-if="profile?.uid"
         :to="`${PROFILE_PATH}/${profile.uid}`"
@@ -84,5 +84,9 @@ useSharedPageIndexing('noindex, nofollow')
         </aside>
       </div>
     </div>
+
+    <ClientOnly>
+      <SharedPageSpotsDecorate />
+    </ClientOnly>
   </div>
 </template>

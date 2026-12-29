@@ -94,122 +94,128 @@ useSharedPageIndexing('noindex, nofollow')
     "
     :class="HEADER_PADDING_CLASSES"
   >
-    <section class="container pt-12 max-sm:py-8">
-      <ProfileAuthInfoWrapper
-        class="pt-4"
-        :loading
-        :profile="profile"
-        :is-owner
-      />
-    </section>
-
-    <section
-      v-if="profile?.favoriteMovieIds?.length || isOwner"
-      class="container pt-12"
-    >
-       <LazySharedPageHead class="mb-9 max-w-2xl">
-        <template #eyebrow>
-          Подборки
-        </template>
-
-        <template #title>
-          <template v-if="isOwner">
-            Ваши сохраненные подборки
-          </template>
-
-          <template v-else>
-            Сохранные фильмы/сериалы
-          </template>
-        </template>
-
-        <template #description>
-          <template v-if="isOwner">
-            Добавляйте новые фильмы или сериалы в&nbsp;сохраненные подборки
-            чтобы вернуться к&nbsp;ним в&nbsp;любой момент
-          </template>
-
-          <template v-else>
-            Сохраненные подборки пользователя
-            <span class="font-bold text-xl word-break">
-              {{ userFullname }}
-            </span>
-          </template>
-        </template>
-      </LazySharedPageHead>
-
-      <div
-        v-if="isFavoredMoviesLoading"
-        class="grid grid-cols-4 gap-4 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1"
-      >
-        <!-- Показываем скелетон по количеству доступных айди фильмов -->
-        <CinemaSharedCard
-          v-for="movieId in profile?.favoriteMovieIds"
-          :key="movieId"
-          loading
+    <div class="relative z-2">
+      <section class="container pt-12 max-sm:py-8">
+        <ProfileAuthInfoWrapper
+          class="pt-4"
+          :loading
+          :profile="profile"
+          :is-owner
         />
-      </div>
+      </section>
 
-      <div
-        v-else-if="isFavoredMoviesLoadingError"
-        class="rounded-2xl border border-red-400/20 bg-red-400/5 p-6 text-red-200"
+      <section
+        v-if="profile?.favoriteMovieIds?.length || isOwner"
+        class="container pt-12"
       >
-        <h3 class="font-semibold">
-          Не удалось загрузить сохранённые фильмы
-        </h3>
-        <p class="mt-2 text-sm text-red-200/80">
-          Попробуйте повторить попытку позднее.
-        </p>
-      </div>
+         <LazySharedPageHead class="mb-9 max-w-2xl">
+          <template #eyebrow>
+            Подборки
+          </template>
 
-      <div
-        v-else-if="favoredMovies?.length"
-        class="grid grid-cols-4 gap-4 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1"
-      >
-        <CinemaSharedCard
-          v-for="movie in favoredMovies"
-          :key="movie.id!"
-          :movie
-          :can-save="isOwner"
-          is-favored
-          @toggle-favorite="onToggleFavoriteMovie(movie.id!)"
-        />
-      </div>
+          <template #title>
+            <template v-if="isOwner">
+              Ваши сохраненные подборки
+            </template>
 
-      <div
-        v-else
-        class="flex flex-col gap-3 rounded-2xl border border-gray-700/30 bg-gray-700/5 p-6"
-      >
-        <h3 class="font-semibold text-2xl">
-          Здесь пока ничего нет
-        </h3>
+            <template v-else>
+              Сохранные фильмы/сериалы
+            </template>
+          </template>
 
-        <div class="flex flex-col gap-1">
-          <p>
-            Вы можете добавить свои любимые фильмы и сериалы на страницах:
-          </p>
+          <template #description>
+            <template v-if="isOwner">
+              Добавляйте новые фильмы или сериалы в&nbsp;сохраненные подборки
+              чтобы вернуться к&nbsp;ним в&nbsp;любой момент
+            </template>
 
-          <p>
-            <span
-              v-for="page in MOVIES_PAGES_LIST"
-              :key="page.id"
-            >
-              <NuxtLink
-                :to="page.path"
-                class="
-                  text-cyan-300 underline decoration-cyan-300/40 underline-offset-2
-                  transition hover:text-cyan-200
-                "
-              >
-                {{ page.name }}
-              </NuxtLink>
-
-              <span>,
+            <template v-else>
+              Сохраненные подборки пользователя
+              <span class="font-bold text-xl word-break">
+                {{ userFullname }}
               </span>
-            </span>
-            а&nbsp;так же со&nbsp;страницы конкретного фильма
+            </template>
+          </template>
+        </LazySharedPageHead>
+
+        <div
+          v-if="isFavoredMoviesLoading"
+          class="grid grid-cols-4 gap-4 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1"
+        >
+          <!-- Показываем скелетон по количеству доступных айди фильмов -->
+          <CinemaSharedCard
+            v-for="movieId in profile?.favoriteMovieIds"
+            :key="movieId"
+            loading
+          />
+        </div>
+
+        <div
+          v-else-if="isFavoredMoviesLoadingError"
+          class="rounded-2xl border border-red-400/20 bg-red-400/5 p-6 text-red-200"
+        >
+          <h3 class="font-semibold">
+            Не удалось загрузить сохранённые фильмы
+          </h3>
+          <p class="mt-2 text-sm text-red-200/80">
+            Попробуйте повторить попытку позднее.
           </p>
         </div>
-      </div>
-    </section>
+
+        <div
+          v-else-if="favoredMovies?.length"
+          class="grid grid-cols-4 gap-4 max-xl:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1"
+        >
+          <CinemaSharedCard
+            v-for="movie in favoredMovies"
+            :key="movie.id!"
+            :movie
+            :can-save="isOwner"
+            is-favored
+            @toggle-favorite="onToggleFavoriteMovie(movie.id!)"
+          />
+        </div>
+
+        <div
+          v-else
+          class="flex flex-col gap-3 rounded-2xl border border-gray-700/30 bg-gray-700/5 p-6"
+        >
+          <h3 class="font-semibold text-2xl">
+            Здесь пока ничего нет
+          </h3>
+
+          <div class="flex flex-col gap-1">
+            <p>
+              Вы можете добавить свои любимые фильмы и сериалы на страницах:
+            </p>
+
+            <p>
+              <span
+                v-for="page in MOVIES_PAGES_LIST"
+                :key="page.id"
+              >
+                <NuxtLink
+                  :to="page.path"
+                  class="
+                    text-cyan-300 underline decoration-cyan-300/40 underline-offset-2
+                    transition hover:text-cyan-200
+                  "
+                >
+                  {{ page.name }}
+                </NuxtLink>
+
+                <span>,
+                </span>
+              </span>
+              а&nbsp;так же со&nbsp;страницы конкретного фильма
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <ClientOnly>
+      <SharedPageSpotsDecorate />
+    </ClientOnly>
   </div>
 </template>
